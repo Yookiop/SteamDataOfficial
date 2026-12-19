@@ -834,6 +834,11 @@
   "reason": "no_store_page",
   "added": "2026-09-11T23:31:46"
  },
+ "4486160": {
+  "name": "GIRLS und PANZER All-Star Tank Carnival",
+  "reason": "no_store_page",
+  "added": "2026-12-19T19:01:58"
+ },
  "4508670": {
   "name": "歌マクロス",
   "reason": "no_store_page",
@@ -894,6 +899,21 @@
   "reason": "no_store_page",
   "added": "2026-11-06T18:25:23"
  },
+ "5114670": {
+  "name": "글러먹은 황녀님을 길들이는 법",
+  "reason": "no_store_page",
+  "added": "2026-12-19T20:16:28"
+ },
+ "5124250": {
+  "name": "メダロット クラシックス プラスカブトVer.",
+  "reason": "no_store_page",
+  "added": "2026-12-19T20:18:18"
+ },
+ "5124290": {
+  "name": "メダロット クラシックス プラスクワガタVer.",
+  "reason": "no_store_page",
+  "added": "2026-12-19T20:18:19"
+ },
  "5166860": {
   "name": "三國群英傳：策定九州",
   "reason": "no_store_page",
@@ -903,5 +923,10 @@
   "name": "极境：垂钓者",
   "reason": "no_store_page",
   "added": "2026-10-10T12:45:00"
+ },
+ "5274510": {
+  "name": "Winning Post DREAMS",
+  "reason": "no_store_page",
+  "added": "2026-12-19T20:56:33"
  }
 }
