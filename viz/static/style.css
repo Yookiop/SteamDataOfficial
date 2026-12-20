@@ -41,6 +41,7 @@ code { background: rgba(199, 213, 224, 0.12); border-radius: 4px; padding: 1px 5
 
 main {
   max-width: 1500px;
+  min-width: 0;
   margin: 0 auto;
   padding: 14px 34px 40px;
   display: flex;
@@ -49,6 +50,7 @@ main {
 }
 
 .card {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: 12px;
@@ -89,11 +91,56 @@ main {
 
 /* ---- Bediening bovenaan de pagina ---- */
 .controls {
+  min-width: 0;
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 10px;
+}
+main > .card > .controls {
+  container-type: inline-size;
+}
+@container (max-width: 520px) {
+  .main-controls .colors,
+  .main-controls .axisgroup {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+@container (max-width: 260px) {
+  .dur {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .dur input[type="range"] {
+    width: 80px;
+  }
+  .dur output {
+    min-width: 24px;
+  }
+}
+@media (max-width: 360px) {
+  .dur {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .dur input[type="range"] {
+    width: 80px;
+  }
+  .dur output {
+    min-width: 24px;
+  }
+}
+.chart-controls .colors,
+.chart-controls .axisgroup,
+.main-controls .colors,
+.main-controls .axisgroup {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .btn {
   background: var(--btn-bg);
@@ -139,7 +186,9 @@ main {
 }
 
 .colors {
-  display: inline-flex;
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }

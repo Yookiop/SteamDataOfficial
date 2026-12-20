@@ -54,6 +54,23 @@ const C = {
 const chartColors = {
   timeline: { line: "#66c0f4", accent: "#e74c3c" },
   yearly:   { color: "#66c0f4" },
+  featureAdoption: {},
+  freeShare: { paid: "#66c0f4", free: "#e67e22" },
+  genreTreemap: { base: "#66c0f4" },
+  priceDist: { bar: "#66c0f4" },
+  priceTrend: { median: "#66c0f4", mean: "#f1c40f" },
+  priceBands: {},
+  priceReview: { dot: "#66c0f4" },
+  reviewMix: { positive: "#2ecc71", mixed: "#f1c40f", negative: "#e74c3c" },
+  topReviewed: { bar: "#66c0f4" },
+  reviewTiers: { bar: "#66c0f4" },
+  topPublishers: { bar: "#66c0f4" },
+  publisherTimeline: { color: "#66c0f4" },
+  topPlayers: { bar: "#66c0f4" },
+  playersOverTime: { color: "#66c0f4" },
+  playerLongTail: { zero: "#e74c3c", positive: "#66c0f4", unknown: "#8ba2b6" },
+  releaseHeatmap: { low: "#193149", high: "#66c0f4" },
+  milestones: { color: "#66c0f4" },
 };
 
 /* Stijl van de x-/y-aswaarden (ticklabels) + y-as-label (bv. Amount).
@@ -98,6 +115,9 @@ const el = {
   timelineFoot: document.getElementById("timelineFoot"),
   yearlyFoot: document.getElementById("yearlyFoot"),
 };
+/* Alle kleurkiezers op de pagina (ook die van de extra grafieken in
+ * charts.js), zodat setControlsDisabled ze in één keer kan blokkeren. */
+const allColorInputs = [el.lineColor, el.accentColor, el.yearlyColor];
 
 /* Bediening per animatie-grafiek; `el` hierboven bevat de gedeelde
  * stijlregelaars (kleuren van de grafieken + de as-instellingen). */
@@ -342,10 +362,22 @@ function yearValuesAt(t) {
  * ===================================================================== */
 async function loadData() {
   try {
-    const gamesCsv = await fetch("../data/games.csv").then((r) => {
-      if (!r.ok) throw new Error(`games.csv: HTTP ${r.status}`);
+    const fetchText = (url) => fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url.split("/").pop()}: HTTP ${r.status}`);
       return r.text();
     });
+    /* games.csv is de hoofdtabel; de andere vier zijn de afgeleide tabellen
+     * van jsonl_to_table.py voor de extra grafieken (charts.js). */
+    const [gamesCsv, genresCsv, catsCsv, pubsCsv, extraCsv] = await Promise.all([
+      fetchText("../data/games.csv"),
+      fetchText("../data/game_genres.csv"),
+      fetchText("../data/game_categories.csv"),
+      fetchText("../data/game_publishers.csv"),
+      fetchText("../data/games_extra_info.csv").catch((err) => {
+        if (!String(err.message).includes("HTTP 404")) throw err;
+        return "appid,last_seen_players,DataUpdatedAt\n";
+      }),
+    ]);
 
     const gamesRows = parseCSV(gamesCsv);
 
@@ -464,14 +496,15 @@ async function loadData() {
     state.ready = true;
     drawTimeline(0);
     drawYearly(0);
+    prepareExtraCharts(genresCsv, catsCsv, pubsCsv, extraCsv, gamesRows);
   } catch (err) {
     el.dataInfo.textContent = "❌ Failed to load";
     const box = document.createElement("div");
     box.className = "error-box";
     box.textContent =
-      "Could not load data/games.csv (" + err.message + "). " +
-      "Open this page through a local web server - fetch does not work " +
-      "from file://.";
+      "Could not load the CSV data files (" + err.message + "). " +
+      "Run python jsonl_to_table.py and open this page through a local web " +
+      "server - fetch does not work from file://.";
     document.querySelector("main").prepend(box);
     console.error(err);
   }
@@ -801,7 +834,7 @@ function drawYearly(p) {
   ctx.fillText(fmtInt(Math.round(total)), x0, 168);
   ctx.font = "500 35px 'Segoe UI', Arial, sans-serif";
   ctx.fillStyle = C.muted;
-  ctx.fillText("Games released", x0, 212);
+  ctx.fillText("Total games released", x0, 212);
 }
 
 /* =====================================================================
@@ -818,6 +851,15 @@ const anims = {
   yearly: makeAnim("yearly", el.yearly, drawYearly,
                    "steam_games_released_per_year", animEl.yearly),
 };
+
+function registerExtraChart(def, canvas, ui) {
+  const anim = makeAnim(def.id, canvas, (p) => def.draw(p, canvas), def.fileBase, ui);
+  anims[def.id] = anim;
+  allColorInputs.push(...ui.colorInputs);
+  if (ui.axisGroup) bindAxisGroup(ui.axisGroup);
+  bindAnimControls(anim);
+  return anim;
+}
 
 function makeAnim(name, canvas, draw, fileBase, ui) {
   return {
@@ -871,10 +913,16 @@ function redrawCharts() {
   }
 }
 
+/* Alle as-toolbars op de pagina (ook die van de extra grafieken in
+ * charts.js) — syncAxisUI() spiegelt de gedeelde axis-instellingen naar elk
+ * van hen. */
+const axisGroups = [];
+
 /* Koppel een as-config-regel (grootte/vet/kleur/y-label) aan de gedeelde
  * axis-instellingen. Zo werkt dezelfde config boven elke grafiek (en elke
  * toekomstige grafiek die hem toevoegt). */
 function bindAxisGroup(g) {
+  axisGroups.push(g);
   g.size.addEventListener("input", () => {
     if (anyRecording()) return;
     axis.size = +g.size.value;
@@ -903,16 +951,13 @@ function bindAxisGroup(g) {
 
 /* Spiegel de gedeelde axis-instellingen naar alle regelaars op de pagina. */
 function syncAxisUI() {
-  el.axisSize.value = axis.size;
-  el.yrAxisSize.value = axis.size;
-  el.axisSizeVal.value = axis.size;
-  el.yrAxisSizeVal.value = axis.size;
-  el.axisBold.checked = axis.bold;
-  el.yrBold.checked = axis.bold;
-  el.axisColor.value = axis.color;
-  el.yrAxisColor.value = axis.color;
-  el.axisYLabel.checked = axis.yLabel;
-  el.yrYLabel.checked = axis.yLabel;
+  for (const g of axisGroups) {
+    g.size.value = axis.size;
+    if (g.sizeVal) g.sizeVal.value = axis.size;
+    g.bold.checked = axis.bold;
+    g.color.value = axis.color;
+    g.ylabel.checked = axis.yLabel;
+  }
 }
 
 /* Play/Restart/Duration/Export van één grafiek. */
@@ -972,17 +1017,13 @@ function bindControls() {
 }
 
 function setControlsDisabled(disabled) {
-  el.lineColor.disabled = disabled;
-  el.accentColor.disabled = disabled;
-  el.yearlyColor.disabled = disabled;
-  el.axisSize.disabled = disabled;
-  el.axisBold.disabled = disabled;
-  el.axisColor.disabled = disabled;
-  el.axisYLabel.disabled = disabled;
-  el.yrAxisSize.disabled = disabled;
-  el.yrBold.disabled = disabled;
-  el.yrAxisColor.disabled = disabled;
-  el.yrYLabel.disabled = disabled;
+  for (const inp of allColorInputs) inp.disabled = disabled;
+  for (const g of axisGroups) {
+    g.size.disabled = disabled;
+    g.bold.disabled = disabled;
+    g.color.disabled = disabled;
+    g.ylabel.disabled = disabled;
+  }
   for (const anim of Object.values(anims)) {
     const ui = anim.ui;
     ui.durSlider.disabled = disabled;

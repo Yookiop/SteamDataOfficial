@@ -563,8 +563,11 @@ gewijzigd).
 
 ## Visualisatie (`viz/` — HTML-app, Backgrounds-stijl)
 
-In `viz/` staat een HTML-app met **twee geanimeerde grafieken** van de CSV in
-`data/` (geen GIF — de animatie speelt live af en je exporteert een **MP4**).
+In `viz/` staat een HTML-app met twee bestaande hoofdgrafieken en aanvullende
+animatiegrafieken uit de CSV-tabellen in `data/` (geen GIF — de animatie speelt
+live af en je exporteert een **MP4**). De twee hoofdgrafieken blijven bovenaan
+staan:
+
 Elke grafiek heeft zijn **eigen** ▶ Play/pause, ⟲ Restart, instelbare
 **Duration** (10–120 s) en **⬇ Export MP4**-knop (neemt één volledige cyclus
 op via canvas + MediaRecorder — **geen ffmpeg nodig**); de animatie houdt aan
@@ -587,6 +590,16 @@ het eind 10 s de eindstand vast voordat de cyclus opnieuw begint.
 - De **weekday-grafiek** (aantal games per dag-van-week) is op verzoek
   verwijderd; daarmee is `data/date.csv` niet langer nodig voor de app.
 
+Daaronder staan de extra grafieken, per onderwerp gegroepeerd: **Composition**
+(genre-aandeel per jaar, genre bar-race, feature-adoptie, free-to-play en een
+genre-treemap), **Price** (prijsverdeling, prijs per releasejaar, prijsbanden en
+prijs versus reviews), **Reception & publishers** (reviewmix, review-toplijsten
+en publishers), **Players & the long tail** (spelerstellingen, snapshots en
+beschikbaarheid) en **Season & calendar** (releaseheatmap, maandtotalen en
+catalogusmijlpalen). Deze grafieken gebruiken waar nodig `game_genres.csv`,
+`game_categories.csv`, `game_publishers.csv` en `games_extra_info.csv` naast
+`games.csv`.
+
 Donker thema; de **hele interface is Engels**. Kleuren zijn **per grafiek**
 instelbaar: boven de tijdlijn **Line** (lijn/oppervlak + teller) en
 **Accent** (stip); boven de per-jaar-grafiek een eigen **Color** (alle
@@ -604,10 +617,89 @@ python -m http.server 8090
 # open http://localhost:8090/viz/index.html
 ```
 
-De pagina leest `data/games.csv` bij elke keer laden. Die CSV zit niet in git,
+De pagina leest de CSV-tabellen bij elke keer laden. Ze zitten niet in git,
 dus draai eerst `python jsonl_to_table.py` (op de jsonl-bestanden van de
 laatste run) en ververs de pagina. Houd het tabblad zichtbaar tijdens een
 MP4-opname.
+
+## 📺 Video's maken van de data (YouTube)
+
+Doel: video's (bv. de MP4-exports uit `viz/`) over de Steam-catalogus, zoals
+**aantal games per jaar** of **games over tijd**. De twee hoofdgrafieken in `viz/`
+lezen alleen `release_date_fmt` uit `games.csv` — tellingen per releasejaar en
+-datum, dus **geaggregeerde, feitelijke cijfers**. De repo slaat geen
+store-beschrijvingen, screenshots/artwork of reviewteksten op (zie "Velden per
+game" en "Drie officiële Steam-bronnen").
+
+### Wat de Steam-voorwaarden zeggen (gecheckt 2026-12-20)
+
+> ⚖️ Geen juridisch advies. Valve zegt zelf dat je de voorwaarden moet blijven
+> volgen en dat ze kunnen wijzigen — lees de actuele tekst vóór je publiceert.
+
+- **Steam Web API Terms of Use** — <https://steamcommunity.com/dev/apiterms>
+  (laatst bijgewerkt volgens de pagina: juli 2010). Wat voor video's telt:
+  - **Licentie (art. 2):** je mag de Steam Data verspreiden naar eindgebruikers
+    **voor hun persoonlijk gebruik** via je eigen "Application". Er staat geen
+    expliciet verbod op commercieel gebruik in, maar wel de beperkingen
+    hieronder; de voorwaarden verwijzen ook naar de Steam Subscriber Agreement
+    (gebruik de data niet in strijd daarmee).
+  - **Geen schijn van goedkeuring (art. 2, 5):** presenteer de data niet alsof
+    je applicatie/video door Valve of Steam **goedgekeurd, gesponsord of
+    gelieerd** is. Je mag wél zeggen dat je de Steam Web API hebt gebruikt.
+  - **"As is" (art. 2, 7, 8):** bied de data aan zonder garanties op
+    juistheid/volledigheid (disclaimers vergelijkbaar met art. 7/8).
+  - **Eigendom & merken (art. 9):** de API, Steam Data, Valve/Steam-namen en
+    -logo's zijn eigendom van Valve; Valve, Steam en de logo's zijn
+    geregistreerde handelsmerken. Op webpagina's mag je Valve-naam/logo's en
+    links gebruiken volgens de documentatie (art. 3).
+  - **Key geheim (art. 2):** de API key hoort niet in de repo (staat in
+    GitHub Actions-secrets; lokaal buiten de repo — zie "Eerste doorgang").
+  - **Limieten:** max. 100.000 calls/dag op de keyed Web API (art. 2), geen
+    ongevraagde marketing (art. 2), en niets doen dat Steam of de games belast.
+    De praktische limieten staan onder "⚠️ Belangrijk".
+  - **Geen eindgebruikersdata:** de datasets bevatten geen gegevens over
+    individuele Steam-gebruikers (geen SteamID's; reviews alleen als
+    totaaltellingen, `num_per_page=0`) — de privacy-policy-verplichting in
+    art. 2 (nonpublic end user data) speelt hier dus niet.
+  - Valve mag de API en je toegang altijd aanpassen of stopzetten en de
+    voorwaarden wijzigen (art. 4, 10, 11).
+- **Storefront API en Review API** (keyless, `/api/appdetails` en
+  `/appreviews/...`) staan niet in die Web API-voorwaarden en hebben geen key
+  of officieel daglimiet. Behandel ze wel als Steam-data: dezelfde
+  presentatieregels (geen schijn van goedkeuring, "as is") en dezelfde
+  terughoudendheid qua requests (throttle/429 — zie "⚠️ Belangrijk").
+- **Steam Subscriber Agreement** —
+  <https://store.steampowered.com/subscriber_agreement/>: de licentie op
+  **game-content** (spellen, client, in-game items, muziek) is persoonlijk en
+  non-commercieel, tenzij elders toegestaan.
+- **Valve Video Policy** — <https://store.steampowered.com/video_policy>:
+  video's met Valve-content mogen op YouTube, maar niet-commercieel (je mag er
+  niet voor laten betalen en ze niet verkopen of licenseren); **monetization
+  via het YouTube Partner Program (en vergelijkbare programma's) is expliciet
+  toegestaan**. Assets uit games (voice, muziek, items) niet los verspreiden;
+  andermans content (bv. muziek) vraagt toestemming van de rechthebbende. De
+  grafieken hier bevatten geen Valve-content, alleen tellingen.
+
+### Checklist voor een video
+
+- [ ] Exporteer uit `viz/` (of maak een eigen grafiek) op `games.csv`; haal
+      geen beschrijvingen, screenshots of game-artwork uit de data (die staan
+      er niet in).
+- [ ] Zet bron + disclaimer in de beschrijving (en eventueel in beeld), bv.:
+      *"Data: Steam store data via Steam's public APIs (as is, without
+      warranty). This video is not affiliated with, endorsed by, or sponsored
+      by Valve Corporation or Steam."*
+- [ ] Gebruik geen Valve/Steam-logo's of -merken op een manier die goedkeuring
+      suggereert; noem "Steam" alleen feitelijk (bv. "Steam games released per
+      year").
+- [ ] Bij monetization: alleen via het YouTube Partner Program / vergelijkbaar
+      (Valve Video Policy); de video niet verkopen of achter een betaalmuur
+      zetten.
+- [ ] Draai vóór de opname `python jsonl_to_table.py` (zie "Visualisatie") en
+      noem de peildatum ("up to <datum>" — de viz doet dat al; toekomstige
+      placeholder-datums tellen niet mee).
+- [ ] Lees de voorwaarden opnieuw als je iets toevoegt (andere velden,
+      spelersaantallen, review-samenvattingen, beelden/gameplay).
 
 ## ⚠️ Belangrijk
 
