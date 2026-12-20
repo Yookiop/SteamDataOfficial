@@ -317,7 +317,7 @@ function xYearLabelsSlot(ctx, x0, yBase, pw, n) {
   ctx.textBaseline = "alphabetic";
   const maxW = ctx.measureText(String(X.lastYear)).width;
   const gap = Math.max(6, Math.round(extraAxis.size * 0.5));
-  const idxs = yearTickIndices(n, compact);
+  const idxs = yearTickIndices(n, compact, X.firstYear);
   if (!compact && maxW > slot - gap) {
     const size = Math.max(10, Math.floor(extraAxis.size * (slot - gap) / maxW));
     ctx.font = `${extraAxis.bold ? 700 : 500} ${size}px 'Segoe UI', Arial, sans-serif`;
@@ -350,7 +350,7 @@ function xYearLabelsSpread(ctx, x0, yBase, pw) {
   ctx.fillStyle = extraAxis.color;
   const maxW = ctx.measureText(String(X.lastYear)).width;
   const gap = Math.max(6, Math.round(extraAxis.size * 0.5));
-  const idxs = yearTickIndices(n, compact);
+  const idxs = yearTickIndices(n, compact, X.firstYear);
   if (!compact && maxW > step - gap) {
     const size = Math.max(10, Math.floor(extraAxis.size * (step - gap) / maxW));
     ctx.font = `${extraAxis.bold ? 700 : 500} ${size}px 'Segoe UI', Arial, sans-serif`;
@@ -716,9 +716,9 @@ function prepGenreTreemap() {
  * ===================================================================== */
 const X_PRICE_BANDS = [
   { label: "< $5", max: 5, color: "#1abc9c" },
-  { label: "$5 - $9.99", max: 10, color: "#66c0f4" },
-  { label: "$10 - $19.99", max: 20, color: "#f1c40f" },
-  { label: "$20 - $39.99", max: 40, color: "#e67e22" },
+  { label: "$5 - $9.99", axisLabel: "$5–10", max: 10, color: "#66c0f4" },
+  { label: "$10 - $19.99", axisLabel: "$10–20", max: 20, color: "#f1c40f" },
+  { label: "$20 - $39.99", axisLabel: "$20–40", max: 40, color: "#e67e22" },
   { label: "$40+", max: Infinity, color: "#e74c3c" },
 ];
 function xPriceBand(p) {
@@ -853,7 +853,7 @@ function xLineChart(ctx, series, opts) {
   const compact = chartView.compact;
   const legendBottom = xLegend(ctx, series.map((s) => ({ label: s.name, color: s.color })), 108, 23);
   const M = compact
-    ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 70, b: 70 }
+    ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 94, b: 70 }
     : { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
   const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
   const max = Math.max(1, ...series.flatMap((s) => s.values.filter(Number.isFinite)));
@@ -1372,7 +1372,7 @@ CHARTS.push({
     const compact = chartView.compact;
     const legendBottom = xLegend(ctx, X_FEATURES.map((f, i) => ({ label: f.label, color: chartColors.featureAdoption[f.label] })), 108, 23);
     const M = compact
-      ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 70, b: 70 }
+      ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 94, b: 70 }
       : { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
@@ -1525,7 +1525,7 @@ CHARTS.push({
 /* ---- 2.1 Price distribution ----------------------------------------- */
 CHARTS.push({
   id: "priceDist", category: 1,
-  title: "Price distribution (USD list price)",
+  title: "Amount of games per price category",
   fileBase: "steam_price_distribution",
   colors: [{ key: "bar", label: "Color", def: "#66c0f4" }],
   hint: "Cumulative price distribution of paid USD games released from 2003 through today; list price before discount (price_initial_fmt) at fetch time; free games and non-USD prices are excluded.",
@@ -1542,7 +1542,7 @@ CHARTS.push({
     const n = d.counts.length;
     const compact = chartView.compact;
     const M = compact
-      ? { l: xPlotLeft(130), r: xPlotRight(60), t: 140, b: 76 }
+      ? { l: xPlotLeft(130), r: xPlotRight(60), t: 164, b: 76 }
       : { l: xPlotLeft(130), r: 60, t: 170, b: 100 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const slot = pw / n;
@@ -1560,20 +1560,10 @@ CHARTS.push({
     const trackL = x0, trackR = x0 + pw;
     const curYear = new Date(tCur).getUTCFullYear();
     const xCur = trackL + (trackR - trackL) * p;
-    const nYears = X.lastYear - X.firstYear;
     ctx.save();
     ctx.fillStyle = "rgba(199,213,224,0.16)";
     xRoundRect(ctx, trackL, trackY - trackH / 2, trackR - trackL, trackH, trackH / 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(199,213,224,0.22)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= nYears; i++) {
-      const tx = trackL + (i / nYears) * (trackR - trackL);
-      ctx.beginPath();
-      ctx.moveTo(tx, trackY + trackH / 2 + 2);
-      ctx.lineTo(tx, trackY + trackH / 2 + (compact ? 5 : 7));
-      ctx.stroke();
-    }
     ctx.fillStyle = chartColors.priceDist.bar;
     if (xCur > trackL + 0.5) {
       xRoundRect(ctx, trackL, trackY - trackH / 2, xCur - trackL, trackH, trackH / 2);
@@ -1587,16 +1577,18 @@ CHARTS.push({
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = C.text;
-    ctx.font = compact ? "700 16px 'Segoe UI', Arial, sans-serif" : "700 24px 'Segoe UI', Arial, sans-serif";
+    ctx.font = compact ? "700 17px 'Segoe UI', Arial, sans-serif" : "700 25px 'Segoe UI', Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(String(curYear), Math.min(Math.max(xCur, trackL + (compact ? 18 : 26)), trackR - (compact ? 18 : 26)), trackY - (compact ? 16 : 24));
-    ctx.fillStyle = X_SOFT;
-    ctx.font = compact ? "700 12px 'Segoe UI', Arial, sans-serif" : "700 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = C.text;
+    ctx.font = compact ? "600 16px 'Segoe UI', Arial, sans-serif" : "600 24px 'Segoe UI', Arial, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(String(X.firstYear), trackL, trackY + (compact ? 18 : 30));
+    ctx.fillText("Start", trackL, trackY + (compact ? 18 : 30));
+    ctx.textAlign = "center";
+    ctx.fillText("Year", (trackL + trackR) / 2, trackY + (compact ? 18 : 30));
     ctx.textAlign = "right";
-    ctx.fillText(String(X.lastYear), trackR, trackY + (compact ? 18 : 30));
+    ctx.fillText("End", trackR, trackY + (compact ? 18 : 30));
     ctx.restore();
 
     /* Dynamische y-as: zoomt vloeiend mee met de hoogste cumulatieve balk
@@ -1622,7 +1614,7 @@ CHARTS.push({
     const slotW = slot - 4;
     const cntPx = compact ? xFitFont(ctx, cur.map((v) => fmtInt(v)), slotW, 18, 9, 700) : 30;
     const pctPx = compact ? xFitFont(ctx, cur.map((v) => (totalCur ? (v * 100) / totalCur : 0).toFixed(1) + "%"), slotW, 13, 8, 600) : 22;
-    const bandPx = compact ? xFitFont(ctx, X_PRICE_BANDS.map((b) => b.label), slotW, 13, 8, extraAxis.bold ? 700 : 500) : 0;
+    const bandPx = compact ? xFitFont(ctx, X_PRICE_BANDS.map((b) => b.axisLabel || b.label), slotW, 13, 8, extraAxis.bold ? 700 : 500) : 0;
     for (let i = 0; i < n; i++) {
       const cx = x0 + slot * (i + 0.5);
       const h = (cur[i] / ymax) * ph;
@@ -1639,7 +1631,7 @@ CHARTS.push({
       ctx.fillText((totalCur ? (cur[i] * 100) / totalCur : 0).toFixed(1) + "%", cx, y0 + ph - h - (compact ? 28 : 52));
       ctx.fillStyle = extraAxis.color;
       ctx.font = compact ? `${extraAxis.bold ? 700 : 500} ${bandPx}px 'Segoe UI', Arial, sans-serif` : xAxisFont();
-      ctx.fillText(X_PRICE_BANDS[i].label, cx, y0 + ph + (compact ? 30 : 42));
+      ctx.fillText(X_PRICE_BANDS[i].axisLabel || X_PRICE_BANDS[i].label, cx, y0 + ph + (compact ? 30 : 42));
     }
   },
 });
@@ -1672,7 +1664,7 @@ CHARTS.push({
       { label: "Average", color: chartColors.priceTrend.mean },
     ], 108, 23);
     const M = compact
-      ? { l: xPlotLeft(130), r: xPlotRight(60), t: Math.ceil(legendBottom) + 70, b: 70 }
+      ? { l: xPlotLeft(130), r: xPlotRight(60), t: Math.ceil(legendBottom) + 94, b: 70 }
       : { l: xPlotLeft(130), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
@@ -1745,7 +1737,7 @@ CHARTS.push({
     const compact = chartView.compact;
     const legendBottom = xLegend(ctx, X_PRICE_BANDS.map((b) => ({ label: b.label, color: chartColors.priceBands[b.label] })), 108, 23);
     const M = compact
-      ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 70, b: 70 }
+      ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 94, b: 70 }
       : { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
@@ -1890,7 +1882,7 @@ CHARTS.push(
       const compact = chartView.compact;
       const legendBottom = xLegend(ctx, D.genreShare.names.map((name, i) => ({ label: name, color: chartColors.genreShare[`series${i}`] })), 108, 23);
       const M = compact
-        ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 70, b: 70 }
+        ? { l: xPlotLeft(120), r: xPlotRight(60), t: Math.ceil(legendBottom) + 94, b: 70 }
         : { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
       const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
       const cur = xYearCursor(p), cursorX = x0 + Math.min(1, ((cur.year - X.firstYear) + cur.frac) / n) * pw;

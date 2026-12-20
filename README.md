@@ -654,12 +654,20 @@ as-/titelletters, legendarijen op 16px en aangepaste balk-/lijstlayouts).
 
 In blackbars:
 
-- tonen alle jaargrafieken op de x-as **elke 5 jaar** (+ het laatste jaar)
-  i.p.v. elk jaar;
+- tonen alle jaargrafieken op de x-as **2003, 2010, 2015, 2020 en 2026**
+  i.p.v. gelijke intervallen van 5 jaar;
+- tonen de geanimeerde totaalteller als één regel (`Total games: <aantal>`)
+  in dezelfde kleur en stijl, met het getal één stap kleiner;
+- zijn de jaarlabels van de mini-tijdlijn en de eindjaren een maat groter; de
+  eindjaren zijn vervangen door witte, semibold labels **Start**, **Year** en
+  **End**; **Year** staat gecentreerd onder de voortgangsbalk;
+- is de ruimte tussen **Start/End** en het plotgebied in compacte jaargrafieken
+  vergroot; de kleine verticale maatstreepjes onder de prijstijdlijn zijn weg;
+- is de titel van de per-jaar-grafiek twee pixels groter;
 - tekenen de geanimeerde jaargrafieken (per-jaar, feature-adoption,
   prijs-trend, prijsbanden, genre-aandeel, reviewmix, publishers) boven de
-  plot een **mini-jaarbalk** (voortgangslijn + pijl + lopend jaar + eindjaren
-  2003/2026, zoals de mini-tijdlijn van de prijsverdeling) zodat het
+  plot een **mini-jaarbalk** (voortgangslijn + pijl + lopend jaar + **Start**/
+  **End**, zoals de mini-tijdlijn van de prijsverdeling) zodat het
   jaarverloop door de animatie zichtbaar blijft; de per-jaar-grafiek toont
   daarnaast alleen het getal van de lopende kolom, de free-to-play-grafiek
   toont het lopende jaar + de percentages van dat jaar, genre-race het jaar
