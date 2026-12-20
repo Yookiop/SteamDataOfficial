@@ -27,6 +27,38 @@ const XPAL = ["#66c0f4", "#2ecc71", "#f1c40f", "#e74c3c", "#9b59b6",
               "#1abc9c", "#e67e22", "#e84393", "#95a5a6", "#3498db",
               "#f39c12", "#7f8c8d"];
 
+/* Secondary copy colour: brighter than C.muted so subtitles and notes stay
+ * legible after YouTube compression. */
+const X_SOFT = "#b7c8d8";
+const X_LEGEND_TEXT = "#e9f1f8";
+
+/* The extra charts have their own axis defaults, tuned for 1080p video
+ * frames: larger bold Segoe UI tick labels. Since 2026-12-20 both groups
+ * use the same 26px bold default; they keep separate control rows/state so
+ * the main charts' axis settings remain independent. */
+const extraAxis = { size: 26, bold: true, color: C.text, yLabel: false };
+function xAxisFont() {
+  return `${extraAxis.bold ? 700 : 500} ${extraAxis.size}px 'Segoe UI', Arial, sans-serif`;
+}
+/* Left plot margin, with room for the rotated y-axis label when enabled. */
+function xPlotLeft(base) {
+  return Math.max(120, base) + (extraAxis.yLabel ? 48 : 0);
+}
+
+/* Round tick values for a vertical axis that use most of the plot height:
+ * step = niceStep(max / targetTicks), top = next multiple of that step. */
+function xNiceScale(maxVal, targetTicks, headroom) {
+  targetTicks = targetTicks || 5;
+  headroom = headroom || 1.05;
+  const raw = Math.max(1e-9, maxVal) * headroom;
+  const step = niceStep(raw / targetTicks);
+  const ymax = step * Math.ceil(raw / step - 1e-9);
+  const ticks = [];
+  const count = Math.round(ymax / step);
+  for (let i = 0; i <= count; i++) ticks.push(i * step);
+  return { ymax, step, ticks };
+}
+
 /* Data van de extra grafieken (gevuld door prepareExtraCharts) + afgeleide
  * data per grafiek in D (gevuld door elke def.prepare). */
 const X = {
@@ -86,26 +118,66 @@ function xBgTitle(ctx, title) {
   ctx.fillText(title, CW / 2, 58);
 }
 
-/* Legenda-rij gecentreerd onder de titel. items: [{label, color}] */
-function xLegend(ctx, items, y, size) {
-  y = y || 114;
-  size = size || 20;
+/* Legenda onder de titel. items: [{label, color}]. Grote, heldere labels
+ * (bold Segoe UI) die automatisch in gebalanceerde rijen omslaan als ze niet
+ * naast elkaar passen. Geeft de y van de onderrand terug. */
+function xLegend(ctx, items, y, size, maxW) {
+  if (!items.length) return y || 108;
+  y = y || 108;
+  size = size || 23;
+  maxW = maxW || CW - 80;
   ctx.save();
-  ctx.font = `600 ${size}px 'Segoe UI', Arial, sans-serif`;
-  const pad = 28;
-  const widths = items.map((it) => 28 + ctx.measureText(it.label).width);
-  const total = widths.reduce((a, b) => a + b, 0) + pad * Math.max(0, items.length - 1);
-  let x = CW / 2 - total / 2;
+  ctx.font = `700 ${size}px 'Segoe UI', Arial, sans-serif`;
+  const sw = Math.round(size * 0.95);
+  const swGap = Math.round(size * 0.55);
+  const pad = Math.round(size * 1.25);
+  const widths = items.map((it) => sw + swGap + ctx.measureText(it.label).width);
+  const rowWidth = (idxs) => idxs.reduce((sum, i) => sum + widths[i], 0) + pad * (idxs.length - 1);
+  const greedy = [];
+  let cur = [];
+  for (let i = 0; i < items.length; i++) {
+    const test = cur.concat(i);
+    if (cur.length && rowWidth(test) > maxW) { greedy.push(cur); cur = [i]; }
+    else cur.push(i);
+  }
+  if (cur.length) greedy.push(cur);
+  let rows = greedy;
+  if (greedy.length > 1) {
+    const split = (limit) => {
+      const out = [];
+      let row = [];
+      for (let i = 0; i < items.length; i++) {
+        const test = row.concat(i);
+        if (row.length && rowWidth(test) > limit) { out.push(row); row = [i]; }
+        else row.push(i);
+      }
+      if (row.length) out.push(row);
+      return out.length <= greedy.length ? out : null;
+    };
+    let lo = Math.max(...widths), hi = maxW;
+    for (let k = 0; k < 24; k++) {
+      const mid = (lo + hi) / 2;
+      if (split(mid)) hi = mid; else lo = mid;
+    }
+    rows = split(hi) || greedy;
+  }
+  const rowH = Math.round(size * 1.5);
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  for (let i = 0; i < items.length; i++) {
-    ctx.fillStyle = items[i].color;
-    ctx.fillRect(x, y - 10, 20, 20);
-    ctx.fillStyle = C.muted;
-    ctx.fillText(items[i].label, x + 28, y + 1);
-    x += widths[i] + pad;
+  for (let r = 0; r < rows.length; r++) {
+    const cy = y + r * rowH;
+    let x = (CW - rowWidth(rows[r])) / 2;
+    for (const i of rows[r]) {
+      ctx.fillStyle = items[i].color;
+      xRoundRect(ctx, x, cy - sw / 2, sw, sw, Math.max(2, Math.round(sw * 0.18)));
+      ctx.fill();
+      ctx.fillStyle = X_LEGEND_TEXT;
+      ctx.fillText(items[i].label, x + sw + swGap, cy + 1);
+      x += widths[i] + pad;
+    }
   }
   ctx.restore();
+  return y + (rows.length - 1) * rowH + sw / 2;
 }
 
 /* Horizontale gridlijnen + y-ticklabels (labels links, met marge boven de
@@ -113,15 +185,16 @@ function xLegend(ctx, items, y, size) {
  * de hoofdg grafieken). Geeft de Y-schaalfunctie terug. */
 function xGridY(ctx, x0, y0, pw, ph, ymax, ticks, fmt) {
   const Y = (v) => y0 + ph - (v / ymax) * ph;
-  const labelPad = axis.size + 8;
+  const labelPad = extraAxis.size + 8;
   ctx.save();
   ctx.beginPath();
   ctx.rect(x0, y0, pw, ph);
   ctx.rect(0, y0 - labelPad, x0, ph + labelPad + 24);
   ctx.clip();
-  ctx.font = axisFont();
+  ctx.font = xAxisFont();
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
+  const yShift = Math.round(extraAxis.size * 0.35);
   for (const v of ticks) {
     ctx.strokeStyle = C.grid;
     ctx.lineWidth = 1;
@@ -129,8 +202,8 @@ function xGridY(ctx, x0, y0, pw, ph, ymax, ticks, fmt) {
     ctx.moveTo(x0, Y(v));
     ctx.lineTo(x0 + pw, Y(v));
     ctx.stroke();
-    ctx.fillStyle = axis.color;
-    ctx.fillText(fmt(v), x0 - 14, Y(v) + 7);
+    ctx.fillStyle = extraAxis.color;
+    ctx.fillText(fmt(v), x0 - 14, Y(v) + yShift);
   }
   ctx.restore();
   return Y;
@@ -147,49 +220,59 @@ function xFrame(ctx, x0, y0, pw, ph) {
 }
 
 function xYLabel(ctx, text, y0, ph) {
-  if (!axis.yLabel) return;
+  if (!extraAxis.yLabel) return;
   ctx.save();
-  ctx.translate(52, y0 + ph / 2);
+  ctx.translate(40, y0 + ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = axis.color;
-  ctx.font = "700 30px 'Segoe UI', Arial, sans-serif";
+  ctx.fillStyle = extraAxis.color;
+  ctx.font = "700 34px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(text, 0, 0);
   ctx.restore();
 }
 
-/* Jaarlabels onder kolommen (één slot per jaar, krimpt als het niet past). */
+/* Jaarlabels onder kolommen (één slot per jaar, altijd 2003..2026). Het
+ * lettertype krimpt alleen als nodig; de krimp houdt rekening met een
+ * ruime marge tussen de jaartallen (gap = 0,5 × de basisgrootte), zodat
+ * 24 jaartallen op één rij niet als een dichte blok tekst ogen. */
 function xYearLabelsSlot(ctx, x0, yBase, pw, n) {
   const slot = pw / n;
-  ctx.font = axisFont();
+  ctx.font = xAxisFont();
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   const maxW = ctx.measureText(String(X.lastYear)).width;
-  if (maxW > slot - 6) {
-    const size = Math.max(10, Math.floor(axis.size * (slot - 6) / maxW));
-    ctx.font = `${axis.bold ? 700 : 500} ${size}px 'Segoe UI', Arial, sans-serif`;
+  const gap = Math.max(6, Math.round(extraAxis.size * 0.5));
+  if (maxW > slot - gap) {
+    const size = Math.max(10, Math.floor(extraAxis.size * (slot - gap) / maxW));
+    ctx.font = `${extraAxis.bold ? 700 : 500} ${size}px 'Segoe UI', Arial, sans-serif`;
   }
-  ctx.fillStyle = axis.color;
+  ctx.fillStyle = extraAxis.color;
   for (let i = 0; i < n; i++) {
     ctx.fillText(String(X.firstYear + i), x0 + slot * (i + 0.5), yBase);
   }
 }
 
-/* Jaarlabels op jaarlijkse punten (x = i/(n-1) * pw): slaat labels over
- * als ze niet naast elkaar passen (i.p.v. de font te verkleinen). */
+/* Jaarlabels op jaarlijkse punten (x = i/(n-1) * pw): toont ALTIJD elk jaar
+ * 2003..2026 (geen overgeslagen jaren meer, dus ook geen gat tussen 2023 en
+ * 2026); de fontgrootte krimpt passend mee met de beschikbare ruimte en
+ * houdt dezelfde ruime tussenruimte aan als de slot-labels. */
 function xYearLabelsSpread(ctx, x0, yBase, pw) {
   const n = X.years.length;
   if (n < 2) return;
   const step = pw / (n - 1);
-  ctx.font = axisFont();
+  ctx.font = xAxisFont();
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = axis.color;
-  const need = ctx.measureText(String(X.lastYear)).width + 16;
-  const skip = Math.max(1, Math.ceil(need / step));
+  ctx.fillStyle = extraAxis.color;
+  const maxW = ctx.measureText(String(X.lastYear)).width;
+  const gap = Math.max(6, Math.round(extraAxis.size * 0.5));
+  let size = extraAxis.size;
+  if (maxW > step - gap) {
+    size = Math.max(10, Math.floor(extraAxis.size * (step - gap) / maxW));
+    ctx.font = `${extraAxis.bold ? 700 : 500} ${size}px 'Segoe UI', Arial, sans-serif`;
+  }
   for (let i = 0; i < n; i++) {
-    if (i % skip !== 0 && i !== n - 1) continue;
     ctx.fillText(String(X.firstYear + i), x0 + (i / (n - 1)) * pw, yBase);
   }
 }
@@ -229,7 +312,7 @@ function xHBars(p, cv, o) {
   const e = xEase(p);
   const rowH = ph / n;
   const barH = Math.min(rowH * 0.66, 46);
-  const labelFont = Math.min(Math.max(12, axis.size), Math.floor(rowH * 0.62));
+  const labelFont = Math.min(Math.max(12, extraAxis.size), Math.floor(rowH * 0.62));
   const color = o.color;
 
   ctx.save();
@@ -242,7 +325,7 @@ function xHBars(p, cv, o) {
     const cy = y0 + rowH * (i + 0.5);
     const bw = (r.value / maxV) * pw * e;
 
-    ctx.font = `${axis.bold ? 700 : 600} ${labelFont}px 'Segoe UI', Arial, sans-serif`;
+    ctx.font = `700 ${labelFont}px 'Segoe UI', Arial, sans-serif`;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     ctx.fillStyle = C.text;
@@ -410,10 +493,15 @@ function prepGenreRace() {
       year.set(genre, (year.get(genre) || 0) + 1);
     }
   }
-  D.genreRace = {
-    genres: [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name]) => name),
-    perYear,
-  };
+  const genres = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name]) => name);
+  const cumulative = new Map();
+  const running = new Map(genres.map((g) => [g, 0]));
+  for (const y of X.years) {
+    const year = perYear.get(y);
+    if (year) for (const g of genres) running.set(g, running.get(g) + (year.get(g) || 0));
+    cumulative.set(y, new Map(running));
+  }
+  D.genreRace = { genres, cumulative };
 }
 
 /* Feature adoption per year (Steam categories). */
@@ -474,8 +562,11 @@ function xSquarify(items, x, y, w, h) {
     return Math.max((l2 * mx) / s2, s2 / (l2 * mn));
   };
   while (rest.length) {
-    const horizontal = cw >= ch;          // leg de rij langs de korte zijde
-    const shortSide = horizontal ? ch : cw;
+    // De rij loopt langs de KORTE zijde van de resterende rechthoek en de
+    // rij-dikte gaat langs de lange zijde. (Eerder stond dit omgekeerd: de
+    // tegels van een rij lagen dan op dezelfde plek en overlapten elkaar.)
+    const vertical = cw >= ch;
+    const shortSide = vertical ? ch : cw;
     let row = [rest[0]];
     rest = rest.slice(1);
     while (rest.length) {
@@ -487,14 +578,14 @@ function xSquarify(items, x, y, w, h) {
     }
     const rowSum = row.reduce((s, it) => s + it.value, 0) * scale;
     const thick = rowSum / shortSide;
-    let pos = horizontal ? cx : cy;
+    let pos = vertical ? cy : cx;
     for (const it of row) {
       const len = (it.value * scale) / thick;
-      if (horizontal) out.push({ ...it, x: pos, y: cy, w: len, h: thick });
-      else out.push({ ...it, x: cx, y: pos, w: thick, h: len });
+      if (vertical) out.push({ ...it, x: cx, y: pos, w: thick, h: len });
+      else out.push({ ...it, x: pos, y: cy, w: len, h: thick });
       pos += len;
     }
-    if (horizontal) { cx += thick; cw -= thick; }
+    if (vertical) { cx += thick; cw -= thick; }
     else { cy += thick; ch -= thick; }
   }
   return out;
@@ -507,13 +598,13 @@ function prepGenreTreemap() {
     }
   }
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  const TOPN = 30;
+  const TOPN = 12;
   const top = sorted.slice(0, TOPN);
   const restSum = sorted.slice(TOPN).reduce((s, e) => s + e[1], 0);
   if (restSum > 0) top.push(["Other", restSum]);
   const treemapChart = CHARTS.find((chart) => chart.id === "genreTreemap");
   treemapChart.title = `Genre treemap - top ${Math.min(TOPN, sorted.length)} genres + Other`;
-  const x0 = 120, y0 = 180, pw = CW - 120 - 70, ph = CH - 180 - 90;
+  const x0 = 110, y0 = 150, pw = CW - 110 - 60, ph = CH - 150 - 70;
   const tiles = xSquarify(top.map((e) => ({ label: e[0], value: e[1] })), x0, y0, pw, ph);
   D.genreTreemap = { tiles, total: sorted.reduce((s, e) => s + e[1], 0) };
 }
@@ -535,16 +626,57 @@ function xPriceBand(p) {
   return X_PRICE_BANDS.length - 1;
 }
 
-/* 2.1 Prijsverdeling (USD lijstprijs, voor korting). */
+/* Aantal elementen in oplopende arr met arr[i] <= t (binaire zoekactie). */
+function xCountLE(arr, t) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid] <= t) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/* Dynamische, ronde bovengrens voor de prijsverdeling-y-as (minimaal 10,
+ * zodat de ticklabels altijd hele getallen blijven). */
+function xPriceYCeil(maxNow) {
+  const raw = Math.max(10, maxNow * 1.08);
+  const step = niceStep(raw / 5);
+  return step * Math.ceil(raw / step - 1e-9);
+}
+
+/* 2.1 Prijsverdeling (USD lijstprijs, voor korting), cumulatief over releasedatum. */
 function prepPriceDist() {
-  const counts = new Array(X_PRICE_BANDS.length).fill(0);
-  let n = 0;
+  const bandTimes = X_PRICE_BANDS.map(() => []);
   for (const g of X.games) {
     if (g.price === null) continue;
-    counts[xPriceBand(g.price)]++;
-    n++;
+    bandTimes[xPriceBand(g.price)].push(Date.UTC(g.year, g.month - 1, g.day));
   }
-  D.priceDist = { counts, n };
+  for (const arr of bandTimes) arr.sort((a, b) => a - b);
+  const counts = bandTimes.map((arr) => arr.length);
+  const n = counts.reduce((sum, c) => sum + c, 0);
+  /* Stapwissels voor de dynamische y-as vooraf bepalen (zelfde idee als de
+   * per-jaar-grafiek): de as groeit mee met de hoogste cumulatieve balk. */
+  const priceMaxAt = (t) => {
+    let m = 0;
+    for (const arr of bandTimes) {
+      const c = xCountLE(arr, t);
+      if (c > m) m = c;
+    }
+    return m;
+  };
+  const priceTrans = [];
+  let prevY = xPriceYCeil(0);
+  for (let i = 1; i <= 1000; i++) {
+    const p = i / 1000;
+    const t = state.tMin + p * (state.tMax - state.tMin);
+    const y = xPriceYCeil(priceMaxAt(t));
+    if (y !== prevY) {
+      priceTrans.push({ p, from: prevY, to: y });
+      prevY = y;
+    }
+  }
+  D.priceDist = { counts, n, bandTimes, priceTrans };
 }
 
 /* 2.2 Mediaan- en gemiddelde lijstprijs per releasejaar. */
@@ -616,20 +748,27 @@ function xRankedGames(selector, limit) {
 
 function xLineChart(ctx, series, opts) {
   const n = X.years.length;
-  const M = { l: 130, r: 70, t: 180, b: 90 };
+  const legendBottom = xLegend(ctx, series.map((s) => ({ label: s.name, color: s.color })), 108, 23);
+  const M = { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
   const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
   const max = Math.max(1, ...series.flatMap((s) => s.values.filter(Number.isFinite)));
-  const ymax = opts.percent ? 100 : niceStep(max * 1.12);
-  const ticks = Array.from({ length: 6 }, (_, i) => (ymax * i) / 5);
+  let ymax, ticks;
+  if (opts.percent) {
+    ymax = 100;
+    ticks = [0, 20, 40, 60, 80, 100];
+  } else {
+    const scale = xNiceScale(max, 5, 1.05);
+    ymax = scale.ymax;
+    ticks = scale.ticks;
+  }
   const cur = xYearCursor(opts.p);
   const pos = (cur.year - X.firstYear) + cur.frac;
   const xc = x0 + Math.min(1, pos / (n - 1)) * pw;
-  xLegend(ctx, series.map((s) => ({ label: s.name, color: s.color })), 114, 19);
   xYLabel(ctx, opts.yLabel, y0, ph);
   const Y = xGridY(ctx, x0, y0, pw, ph, ymax, ticks,
     (v) => opts.percent ? Math.round(v) + "%" : opts.format(v));
   xFrame(ctx, x0, y0, pw, ph);
-  xYearLabelsSpread(ctx, x0, y0 + ph + 38, pw);
+  xYearLabelsSpread(ctx, x0, y0 + ph + 40, pw);
   ctx.save();
   ctx.beginPath();
   ctx.rect(x0, y0, Math.max(0, xc - x0), ph);
@@ -651,18 +790,33 @@ function xLineChart(ctx, series, opts) {
     for (let i = 0; i < n; i++) {
       const v = s.values[i], x = x0 + (i / (n - 1)) * pw;
       if (x > xc + 1 || !Number.isFinite(v)) continue;
-      ctx.beginPath(); ctx.arc(x, Y(v), 4, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(x, Y(v), 5, 0, Math.PI * 2);
       ctx.fillStyle = s.color; ctx.fill();
     }
   }
   ctx.restore();
 }
 
-function xDrawCategoryBars(ctx, rows, color, valueFmt, title, note) {
-  const M = { l: 450, r: 180, t: 180, b: 90 };
-  const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
-  const max = Math.max(1, ...rows.map((r) => r.value));
+function xDrawCategoryBars(ctx, rows, color, valueFmt, title, note, opts) {
+  opts = opts || {};
+  const top = opts.top || 140;
+  const bottom = opts.bottom || 86;
+  const labelCap = opts.labelCap || 700;
+  const ph = CH - top - bottom;
   const rowH = ph / Math.max(1, rows.length);
+  const labelPx = Math.min(32, Math.max(20, Math.floor(rowH * 0.82)));
+  const fontAt = (px) => `700 ${px}px 'Segoe UI', Arial, sans-serif`;
+  const labels = rows.map((r) => (valueFmt ? valueFmt(r.value) : fmtInt(Math.round(r.value))));
+  ctx.save();
+  ctx.font = fontAt(labelPx);
+  const maxLabelW = Math.max(...rows.map((r) => ctx.measureText(r.label).width));
+  const maxValueW = Math.max(...labels.map((t) => ctx.measureText(t).width));
+  ctx.restore();
+  const labelW = Math.min(Math.max(320, Math.ceil(maxLabelW) + 46), labelCap);
+  const rightW = Math.min(Math.max(110, Math.ceil(maxValueW) + 34), 360);
+  const x0 = labelW, y0 = top, pw = CW - labelW - rightW;
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  const barH = Math.min(56, Math.max(10, rowH * 0.62));
   ctx.save();
   ctx.beginPath(); ctx.rect(0, y0, CW, ph); ctx.clip();
   rows.forEach((r, i) => {
@@ -670,18 +824,31 @@ function xDrawCategoryBars(ctx, rows, color, valueFmt, title, note) {
     const width = (r.value / max) * pw;
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillStyle = C.text;
-    ctx.font = `600 ${Math.max(14, Math.min(24, Math.floor(rowH * 0.55)))}px 'Segoe UI', Arial, sans-serif`;
-    ctx.fillText(xFitText(ctx, r.label, x0 - 24), x0 - 16, cy);
+    ctx.font = fontAt(labelPx);
+    ctx.fillText(xFitText(ctx, r.label, x0 - 28), x0 - 18, cy + 1);
     ctx.fillStyle = r.color || color;
-    xRoundRect(ctx, x0, cy - Math.min(22, rowH * 0.32), width, Math.min(44, rowH * 0.64), 5); ctx.fill();
+    xRoundRect(ctx, x0, cy - barH / 2, width, barH, Math.min(8, barH * 0.25)); ctx.fill();
     ctx.textAlign = "left"; ctx.fillStyle = C.text;
-    ctx.fillText(valueFmt(r.value), x0 + width + 10, cy);
+    ctx.font = fontAt(labelPx);
+    ctx.fillText(labels[i], x0 + width + 12, cy + 1);
   });
   ctx.restore();
   xFrame(ctx, x0, y0, pw, ph);
-  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = C.muted; ctx.font = "500 20px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(note || title, x0, y0 + ph + 34);
+  const noteText = note || title || "";
+  if (noteText) {
+    let notePx = 22;
+    ctx.font = `600 ${notePx}px 'Segoe UI', Arial, sans-serif`;
+    let noteW = ctx.measureText(noteText).width;
+    const maxNoteW = CW - 80;
+    if (noteW > maxNoteW) {
+      notePx = Math.max(14, Math.floor(notePx * maxNoteW / noteW));
+      ctx.font = `600 ${notePx}px 'Segoe UI', Arial, sans-serif`;
+      noteW = ctx.measureText(noteText).width;
+    }
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = X_SOFT;
+    ctx.fillText(noteText, Math.min(x0, CW - 40 - noteW), y0 + ph + 38);
+  }
+  return { x0, y0, pw, ph, rowH };
 }
 
 function prepReviews() {
@@ -720,7 +887,8 @@ function prepTopPublishers() {
     publishers: xTopRows(totals, 8).map((r) => r.label), yearly,
     unique: totals.size,
   };
-  chartColors.publisherTimeline.colors = D.publisherShare.publishers.map((_, i) => XPAL[i]);
+  const pubDef = CHARTS.find((chart) => chart.id === "publisherTimeline");
+  if (pubDef) pubDef.colors = D.publisherShare.publishers.map((name, i) => ({ key: `series${i}`, label: name, def: XPAL[i] }));
 }
 
 function prepPlayers() {
@@ -737,6 +905,8 @@ function prepPlayers() {
     appid, name: X.byAppid.get(appid).name, snaps: arr,
   })).filter((g) => g.snaps.length >= 2)
     .sort((a, b) => b.snaps.length - a.snaps.length).slice(0, 8);
+  const otDef = CHARTS.find((chart) => chart.id === "playersOverTime");
+  if (otDef) otDef.colors = D.playersOverTime.map((g, i) => ({ key: `series${i}`, label: g.name, def: XPAL[i] }));
 }
 
 function prepCalendar() {
@@ -797,7 +967,7 @@ function xRegisterDefs() {
       exportStatus: controls.querySelector('[data-control="status"]'),
       recBadge: controls.querySelector('[data-control="badge"]'),
       colorInputs, axisGroup,
-    });
+    }, extraAxis);
     controls.querySelector('[data-control="duration"]').addEventListener("input", (event) => {
       const slider = event.currentTarget;
       controls.querySelector('[data-control="duration-value"]').value = slider.value;
@@ -822,17 +992,18 @@ function buildExtraCharts() {
     return section;
   });
   for (const def of CHARTS) {
+    const playbackHidden = def.animated === false ? " hidden" : "";
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `    <div class="card-head"><h2>${def.title}</h2><span data-control="badge" class="badge" hidden>⏺ Recording…</span></div>
       <div class="controls chart-controls" id="${def.id}Controls">
-        <button data-control="play" class="btn" title="Play / pause">▶ Play</button>
-        <button data-control="restart" class="btn" title="Restart from the beginning">⟲ Restart</button>
-        <label class="dur">Duration <input data-control="duration" type="range" min="10" max="120" step="5" value="30"><output data-control="duration-value">30</output> s</label>
-        <span class="axisgroup"><label class="as-size">Axis <input data-control="axis-size" type="range" min="10" max="44" step="1" value="20"><output data-control="axis-size-value">20</output></label>
-          <label class="tick">Bold <input data-control="axis-bold" type="checkbox"></label>
-          <label class="color">Color <input data-control="axis-color" type="color" value="#ffffff"></label>
-          <label class="tick">Y label <input data-control="axis-ylabel" type="checkbox"></label></span>
+        <button data-control="play" class="btn" title="Play / pause"${playbackHidden}>▶ Play</button>
+        <button data-control="restart" class="btn" title="Restart from the beginning"${playbackHidden}>⟲ Restart</button>
+        <label class="dur"${playbackHidden}>Duration <input data-control="duration" type="range" min="10" max="120" step="5" value="60"><output data-control="duration-value">60</output> s</label>
+        <span class="axisgroup" title="X/Y axis values of the extra charts: size, bold, color and the y-axis label"><label class="as-size">Axis <input data-control="axis-size" type="range" min="10" max="44" step="1" value="${extraAxis.size}"><output data-control="axis-size-value">${extraAxis.size}</output></label>
+          <label class="tick">Bold <input data-control="axis-bold" type="checkbox"${extraAxis.bold ? " checked" : ""}></label>
+          <label class="color">Color <input data-control="axis-color" type="color" value="${extraAxis.color}"></label>
+          <label class="tick">Y label <input data-control="axis-ylabel" type="checkbox"${extraAxis.yLabel ? " checked" : ""}></label></span>
         <button data-control="export" class="btn primary">⬇ Export MP4</button><span data-control="status" class="status" hidden></span>
       </div>
       <div class="canvas-wrap"><canvas id="${def.id}Canvas" width="${CW}" height="${CH}"></canvas></div>
@@ -872,37 +1043,77 @@ function xDrawPublisherTimeline(p, cv) {
   const d = D.publisherShare;
   const ctx = cv.getContext("2d"); xBgTitle(ctx, "Top publishers by release year");
   if (!X.ready || !d) return;
-  const series = d.publishers.map((name, i) => ({ name, color: chartColors.publisherTimeline.colors[i], values: X.years.map((y) => d.yearly.get(y)?.get(name) || 0) }));
+  const series = d.publishers.map((name, i) => ({
+    name,
+    color: chartColors.publisherTimeline[`series${i}`] || XPAL[i],
+    values: X.years.map((y) => d.yearly.get(y)?.get(name) || 0),
+  }));
   xLineChart(ctx, series, { p, yLabel: "Games", percent: false, format: (v) => fmtInt(Math.round(v)) });
 }
 
 function xDrawPlayersOverTime(p, cv) {
-  const ctx = cv.getContext("2d"); xBgTitle(ctx, "Player-count snapshots over time (selected games)");
+  const ctx = cv.getContext("2d");
+  xBgTitle(ctx, "Player-count snapshots over time (selected games)");
   if (!X.ready || !D.playersOverTime) return;
   const d = D.playersOverTime;
-  if (!d.length) { ctx.fillStyle = C.muted; ctx.fillText("No games have multiple player snapshots in this dataset.", 180, 240); return; }
-  const M = { l: 170, r: 100, t: 180, b: 100 };
-  const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
+  if (!d.length) {
+    ctx.fillStyle = X_SOFT; ctx.font = "600 28px 'Segoe UI', Arial, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("No games have multiple player snapshots in this dataset.", CW / 2, 260);
+    return;
+  }
   const all = d.flatMap((g) => g.snaps.map((s) => s.p));
-  const max = Math.max(1, ...all), ymax = niceStep(max * 1.1);
+  const max = Math.max(1, ...all);
   const start = Math.min(...d.flatMap((g) => g.snaps.map((s) => s.t)));
   const end = Math.max(...d.flatMap((g) => g.snaps.map((s) => s.t)));
   if (!Number.isFinite(start) || !Number.isFinite(end)) return;
-  const latestT = start + (end - start) * xEase(p);
-  xLegend(ctx, d.map((g, i) => ({ label: `${g.name} [${g.appid}]`, color: XPAL[i] })), 114, 16);
-  const Y = xGridY(ctx, x0, y0, pw, ph, ymax, Array.from({ length: 6 }, (_, i) => ymax * i / 5), (v) => fmtInt(Math.round(v)));
+  const colors = d.map((g, i) => chartColors.playersOverTime[`series${i}`] || XPAL[i]);
+  const legendBottom = xLegend(ctx, d.map((g, i) => ({ label: g.name, color: colors[i] })), 108, 22);
+  const M = { l: xPlotLeft(140), r: 70, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 102 };
+  const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
+  const scale = xNiceScale(max, 5, 1.05);
+  const Y = xGridY(ctx, x0, y0, pw, ph, scale.ymax, scale.ticks, (v) => fmtInt(Math.round(v)));
+  const span = Math.max(1, end - start);
+  const tx = (t) => x0 + ((t - start) / span) * pw;
+  // Vaste datum-ticklijnen op de x-as: fetch-tijd, niet release-tijd.
+  ctx.font = xAxisFont();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  const startYear = new Date(start).getUTCFullYear();
+  for (let i = 0; i <= 6; i++) {
+    const t = start + span * i / 6;
+    const x = tx(t);
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + ph); ctx.stroke();
+    const dt = new Date(t);
+    const label = `${dt.getUTCDate()} ${MONTHS_FULL[dt.getUTCMonth()].slice(0, 3)}${(i === 0 || dt.getUTCFullYear() !== startYear) ? " " + dt.getUTCFullYear() : ""}`;
+    ctx.fillStyle = extraAxis.color;
+    ctx.fillText(label, x, y0 + ph + 40);
+  }
   xFrame(ctx, x0, y0, pw, ph);
-  const tx = (t) => x0 + ((t - start) / Math.max(1, end - start)) * pw;
-  const maxPoints = 5000;
+  const latestT = start + span * xEase(p);
   for (let i = 0; i < d.length; i++) {
     const samples = d[i].snaps.filter((s) => s.t <= latestT);
-    const stride = Math.max(1, Math.ceil(samples.length / maxPoints));
+    if (!samples.length) continue;
+    const stride = Math.max(1, Math.ceil(samples.length / 4000));
     ctx.beginPath();
-    samples.forEach((s, j) => { if (j % stride === 0 || j === samples.length - 1) { if (j === 0) ctx.moveTo(tx(s.t), Y(s.p)); else ctx.lineTo(tx(s.t), Y(s.p)); } });
-    ctx.strokeStyle = XPAL[i]; ctx.lineWidth = 3; ctx.stroke();
+    let started = false;
+    for (let j = 0; j < samples.length; j += stride) {
+      const s = samples[j];
+      if (!started) { ctx.moveTo(tx(s.t), Y(s.p)); started = true; } else ctx.lineTo(tx(s.t), Y(s.p));
+    }
+    if (started && (samples.length - 1) % stride !== 0) {
+      const last = samples[samples.length - 1];
+      ctx.lineTo(tx(last.t), Y(last.p));
+    }
+    ctx.strokeStyle = colors[i]; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+    if (samples.length <= 60) {
+      ctx.fillStyle = colors[i];
+      for (const s of samples) { ctx.beginPath(); ctx.arc(tx(s.t), Y(s.p), 4, 0, Math.PI * 2); ctx.fill(); }
+    }
   }
-  ctx.fillStyle = C.muted; ctx.font = "500 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(`${fmtDateISO(start)} to ${fmtDateISO(end)} · snapshots are unevenly spaced`, x0, y0 + ph + 40);
+  ctx.fillStyle = X_SOFT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "600 22px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(`Fetch dates (UTC) from ${fmtDateISO(start)} to ${fmtDateISO(end)} · snapshots are unevenly spaced`, x0, y0 + ph + 78);
 }
 
 function xDrawPlayerTail(p, cv) {
@@ -919,34 +1130,47 @@ function xDrawPlayerTail(p, cv) {
 function xDrawHeatmap(p, cv) {
   const ctx = cv.getContext("2d"); xBgTitle(ctx, "Steam game releases by year and month");
   if (!X.ready || !D.monthHeat) return;
-  const x0 = 155, y0 = 180, cw = 108, ch = Math.min(25, 610 / X.years.length);
+  const n = X.years.length;
+  ctx.font = xAxisFont();
+  const x0 = Math.max(110, Math.ceil(ctx.measureText(String(X.lastYear)).width) + 46);
+  const cw = (CW - x0 - 60) / 12;
+  const y0 = 150;
+  const ch = Math.min(36, (CH - y0 - 112) / n);
   const max = Math.max(1, ...D.monthHeat.values());
+  const monthPx = Math.max(16, Math.min(26, extraAxis.size - 4));
+  ctx.fillStyle = extraAxis.color;
+  ctx.font = `${extraAxis.bold ? 700 : 500} ${monthPx}px 'Segoe UI', Arial, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
   for (let m = 1; m <= 12; m++) {
-    ctx.fillStyle = axis.color; ctx.font = "500 16px 'Segoe UI', Arial, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(MONTHS_FULL[m - 1].slice(0, 3), x0 + (m - 0.5) * cw, y0 - 15);
+    ctx.fillText(MONTHS_FULL[m - 1].slice(0, 3), x0 + (m - 0.5) * cw, y0 - 16);
   }
-  for (let yi = 0; yi < X.years.length; yi++) {
+  ctx.font = xAxisFont();
+  ctx.textAlign = "right";
+  const yShift = Math.round(extraAxis.size * 0.35);
+  for (let yi = 0; yi < n; yi++) {
     const y = X.years[yi];
-    ctx.fillStyle = axis.color; ctx.textAlign = "right"; ctx.fillText(String(y), x0 - 12, y0 + yi * ch + ch * 0.72);
+    ctx.fillStyle = extraAxis.color;
+    ctx.fillText(String(y), x0 - 14, y0 + yi * ch + ch / 2 + yShift);
     for (let m = 1; m <= 12; m++) {
       const v = D.monthHeat.get(`${y}-${m}`) || 0;
       const alpha = 0.1 + (v / max) * 0.9;
       ctx.fillStyle = withAlpha(chartColors.releaseHeatmap.high, alpha);
-      ctx.fillRect(x0 + (m - 1) * cw + 2, y0 + yi * ch, cw - 4, Math.max(1, ch - 2));
+      ctx.fillRect(x0 + (m - 1) * cw + 2, y0 + yi * ch + 1, cw - 4, Math.max(1, ch - 2));
     }
   }
-  ctx.fillStyle = C.muted; ctx.textAlign = "left"; ctx.font = "500 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("Brighter cells represent more releases; the first and current years are partial.", x0, y0 + X.years.length * ch + 30);
+  ctx.fillStyle = X_SOFT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "600 22px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText("Brighter cells represent more releases; the first and current years are partial.", x0, y0 + n * ch + 40);
 }
 
 function xDrawMilestones(p, cv) {
   const ctx = cv.getContext("2d"); xBgTitle(ctx, "Steam catalog milestones");
   if (!X.ready || !D.milestones) return;
   const rows = D.milestones.map((m) => ({ label: `${fmtInt(m.target)}th game · ${m.date} · ${m.label}`, value: m.target }));
-  xDrawCategoryBars(ctx, rows, chartColors.milestones.color, (v) => fmtInt(v), "", `Based on ${fmtInt(X.games.length)} released games with valid dates up to ${X.today}.`);
-  const total = X.games.length;
-  ctx.fillStyle = C.text; ctx.font = "800 52px 'Segoe UI', Arial, sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`${fmtInt(total)} games in this catalog`, 450, 130);
+  const layout = xDrawCategoryBars(ctx, rows, chartColors.milestones.color, (v) => fmtInt(v), "", `Based on ${fmtInt(X.games.length)} released games with valid dates up to ${X.today}.`, { top: 176, labelCap: 900 });
+  ctx.fillStyle = C.text; ctx.font = "800 46px 'Segoe UI', Arial, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(`${fmtInt(X.games.length)} games in this catalog`, layout.x0, 136);
 }
 
 /* =====================================================================
@@ -973,13 +1197,13 @@ CHARTS.push({
     if (!X.ready || !D.featureAdoption) return;
     const d = D.featureAdoption;
     const n = X.years.length;
-    const M = { l: 120, r: 70, t: 180, b: 90 };
+    const legendBottom = xLegend(ctx, X_FEATURES.map((f, i) => ({ label: f.label, color: chartColors.featureAdoption[f.label] })), 108, 23);
+    const M = { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
     const curPos = (cur.year - X.firstYear) + cur.frac;
     const xc = x0 + Math.min(1, curPos / (n - 1)) * pw;
 
-    xLegend(ctx, X_FEATURES.map((f, i) => ({ label: f.label, color: chartColors.featureAdoption[f.label] })), 114, 19);
     xYLabel(ctx, "% of releases", y0, ph);
 
     const maxV = Math.max(...d.values.flat(), 1);
@@ -988,7 +1212,7 @@ CHARTS.push({
     for (let v = 0; v <= ymax + 1e-9; v += ymax / 5) ticks.push(v);
     const Y = xGridY(ctx, x0, y0, pw, ph, ymax, ticks, (v) => Math.round(v) + "%");
     xFrame(ctx, x0, y0, pw, ph);
-    xYearLabelsSpread(ctx, x0, y0 + ph + 38, pw);
+    xYearLabelsSpread(ctx, x0, y0 + ph + 40, pw);
 
     ctx.save();
     ctx.beginPath();
@@ -1041,7 +1265,7 @@ CHARTS.push({
     if (!X.ready || !D.freeShare) return;
     const d = D.freeShare;
     const n = X.years.length;
-    const M = { l: 130, r: 70, t: 235, b: 105 };
+    const M = { l: xPlotLeft(120), r: 50, t: 262, b: 100 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const slot = pw / n;
     const barW = slot * 0.62;
@@ -1051,12 +1275,18 @@ CHARTS.push({
     xLegend(ctx, [
       { label: "Paid", color: chartColors.freeShare.paid },
       { label: "Free-to-play", color: chartColors.freeShare.free },
-    ], 114, 20);
+    ], 108, 23);
     xYLabel(ctx, "Share of releases", y0, ph);
 
     const Y = xGridY(ctx, x0, y0, pw, ph, 100, [0, 25, 50, 75, 100], (v) => v + "%");
     xFrame(ctx, x0, y0, pw, ph);
-    xYearLabelsSlot(ctx, x0, y0 + ph + 38, pw, n);
+    xYearLabelsSlot(ctx, x0, y0 + ph + 40, pw, n);
+
+    const pctLabels = d.values.map((v) => Math.round(v.free) + "%");
+    let pctPx = 24;
+    ctx.font = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
+    const maxPctW = Math.max(...pctLabels.map((t) => ctx.measureText(t).width));
+    if (maxPctW > slot - 6) pctPx = Math.max(13, Math.floor(pctPx * (slot - 6) / maxPctW));
 
     for (let i = 0; i < n; i++) {
       if (i > curIdx) break;
@@ -1070,11 +1300,11 @@ CHARTS.push({
       ctx.fillStyle = chartColors.freeShare.free;
       ctx.fillRect(cx - barW / 2, y0 + ph - paidH - freeH, barW, freeH);
       if (v.free > 0 && grow > 0.5) {
-        ctx.font = "600 16px 'Segoe UI', Arial, sans-serif";
+        ctx.font = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
         ctx.fillStyle = C.text;
-        ctx.fillText(Math.round(v.free) + "%", cx, y0 + ph - ph * grow - 8);
+        ctx.fillText(pctLabels[i], cx, y0 + ph - ph * grow - 10);
       }
     }
 
@@ -1084,8 +1314,8 @@ CHARTS.push({
     ctx.fillStyle = chartColors.freeShare.free;
     ctx.font = "800 88px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(Math.round(cvNow.free) + "%", x0, 168);
-    ctx.fillStyle = C.muted;
-    ctx.font = "500 35px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = X_SOFT;
+    ctx.font = "600 35px 'Segoe UI', Arial, sans-serif";
     ctx.fillText("Free-to-play share of " + cur.year + " releases", x0, 212);
   },
 });
@@ -1096,11 +1326,11 @@ CHARTS.push({
   title: "Price distribution (USD list price)",
   fileBase: "steam_price_distribution",
   colors: [{ key: "bar", label: "Color", def: "#66c0f4" }],
-  hint: "List price before discount (price_initial_fmt) at fetch time; free games and non-USD prices are excluded.",
+  hint: "Cumulative price distribution of paid USD games released from 2003 through today; list price before discount (price_initial_fmt) at fetch time; free games and non-USD prices are excluded.",
   prepare: prepPriceDist,
   foot() {
     if (!D.priceDist) return "";
-    return fmtInt(D.priceDist.n) + " paid USD games up to " + X.today + " · list price at fetch time, not launch price";
+    return fmtInt(D.priceDist.n) + " paid USD games up to " + X.today + " · cumulative by release date · list price at fetch time, not launch price";
   },
   draw(p, cv) {
     const ctx = cv.getContext("2d");
@@ -1108,37 +1338,58 @@ CHARTS.push({
     if (!X.ready || !D.priceDist) return;
     const d = D.priceDist;
     const n = d.counts.length;
-    const M = { l: 130, r: 70, t: 180, b: 105 };
+    const M = { l: xPlotLeft(130), r: 60, t: 252, b: 100 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const slot = pw / n;
-    const barW = Math.min(slot * 0.55, 180);
-    const maxV = Math.max(...d.counts, 1);
-    const ymax = niceStep(maxV * 1.12);
+    const barW = Math.min(slot * 0.55, 190);
+    const tCur = state.tMin + p * (state.tMax - state.tMin);
+    const cur = d.bandTimes.map((arr) => xCountLE(arr, tCur));
+    const totalCur = cur.reduce((sum, v) => sum + v, 0);
+    const maxNow = Math.max(0, ...cur);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = chartColors.priceDist.bar;
+    ctx.font = "800 88px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(fmtMonthYear(tCur), x0, 168);
+
+    /* Dynamische y-as: zoomt vloeiend mee met de hoogste cumulatieve balk
+     * (zelfde aanpak als de per-jaar-grafiek), zodat de balken in de vroege
+     * jaren ook duidelijk zichtbaar groeien. */
+    const transW = Y_TRANS_MS / (anims.priceDist?.durMs || 30000);
+    const ySteps = mergeYTrans(d.priceTrans, transW);
+    const trans = yTransitionAt(ySteps, p);
+    const e = trans ? Math.min(1, Math.max(0, (p - trans.p) / transW)) : 0;
+    const zoomed = p >= 1
+      ? (ySteps.length ? ySteps[ySteps.length - 1].to : xPriceYCeil(maxNow))
+      : (trans ? trans.from + (trans.to - trans.from) * (e * e * (3 - 2 * e))
+               : (ySteps.length ? ySteps[0].from : xPriceYCeil(maxNow)));
+    const ymax = Math.max(zoomed, maxNow * 1.03);
+    const yStep = niceStep(ymax / 6);
     const ticks = [];
-    for (let v = 0; v <= ymax + 1e-9; v += ymax / 5) ticks.push(v);
-    const e = xEase(p);
+    for (let v = 0; v <= ymax + 1e-9; v += yStep) ticks.push(v);
 
     xYLabel(ctx, "Games", y0, ph);
-    const Y = xGridY(ctx, x0, y0, pw, ph, ymax, ticks, (v) => fmtInt(Math.round(v)));
+    xGridY(ctx, x0, y0, pw, ph, ymax, ticks, (v) => fmtInt(Math.round(v)));
     xFrame(ctx, x0, y0, pw, ph);
 
     for (let i = 0; i < n; i++) {
       const cx = x0 + slot * (i + 0.5);
-      const h = (d.counts[i] / ymax) * ph * e;
+      const h = (cur[i] / ymax) * ph;
       ctx.fillStyle = chartColors.priceDist.bar;
-      xRoundRect(ctx, cx - barW / 2, y0 + ph - h, barW, h, 6);
+      xRoundRect(ctx, cx - barW / 2, y0 + ph - h, barW, h, 8);
       ctx.fill();
-      ctx.fillStyle = C.text;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      ctx.font = "600 24px 'Segoe UI', Arial, sans-serif";
-      ctx.fillText(fmtInt(Math.round(d.counts[i] * e)), cx, y0 + ph - h - 14);
-      ctx.font = "500 19px 'Segoe UI', Arial, sans-serif";
-      ctx.fillStyle = C.muted;
-      ctx.fillText(((d.counts[i] * 100) / d.n).toFixed(1) + "%", cx, y0 + ph - h - 42);
-      ctx.fillStyle = axis.color;
-      ctx.font = axisFont();
-      ctx.fillText(X_PRICE_BANDS[i].label, cx, y0 + ph + 40);
+      ctx.fillStyle = C.text;
+      ctx.font = "700 30px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(fmtInt(cur[i]), cx, y0 + ph - h - 18);
+      ctx.fillStyle = X_SOFT;
+      ctx.font = "600 22px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText((totalCur ? (cur[i] * 100) / totalCur : 0).toFixed(1) + "%", cx, y0 + ph - h - 52);
+      ctx.fillStyle = extraAxis.color;
+      ctx.font = xAxisFont();
+      ctx.fillText(X_PRICE_BANDS[i].label, cx, y0 + ph + 42);
     }
   },
 });
@@ -1165,25 +1416,26 @@ CHARTS.push({
     if (!X.ready || !D.priceTrend) return;
     const d = D.priceTrend;
     const n = X.years.length;
-    const M = { l: 130, r: 70, t: 180, b: 90 };
+    const legendBottom = xLegend(ctx, [
+      { label: "Median", color: chartColors.priceTrend.median },
+      { label: "Average", color: chartColors.priceTrend.mean },
+    ], 108, 23);
+    const M = { l: xPlotLeft(130), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
     const curPos = (cur.year - X.firstYear) + cur.frac;
     const xc = x0 + Math.min(1, curPos / (n - 1)) * pw;
     const maxV = Math.max(...d.median.filter((v) => v !== null), ...d.mean.filter((v) => v !== null), 1);
-    const ymax = niceStep(maxV * 1.12);
-    const ticks = [];
-    for (let v = 0; v <= ymax + 1e-9; v += ymax / 5) ticks.push(v);
+    const scale = xNiceScale(maxV, 5, 1.05);
+    const ymax = scale.ymax;
+    const ticks = scale.ticks;
 
-    xLegend(ctx, [
-      { label: "Median", color: chartColors.priceTrend.median },
-      { label: "Average", color: chartColors.priceTrend.mean },
-    ], 114, 20);
     xYLabel(ctx, "USD list price", y0, ph);
 
-    const Y = xGridY(ctx, x0, y0, pw, ph, ymax, ticks, (v) => "$" + Math.round(v));
+    const Y = xGridY(ctx, x0, y0, pw, ph, ymax, ticks,
+      (v) => "$" + (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(1)));
     xFrame(ctx, x0, y0, pw, ph);
-    xYearLabelsSpread(ctx, x0, y0 + ph + 38, pw);
+    xYearLabelsSpread(ctx, x0, y0 + ph + 40, pw);
 
     const drawLine = (arr, col) => {
       ctx.save();
@@ -1236,17 +1488,17 @@ CHARTS.push({
     if (!X.ready || !D.priceBands) return;
     const d = D.priceBands;
     const n = X.years.length;
-    const M = { l: 120, r: 70, t: 180, b: 90 };
+    const legendBottom = xLegend(ctx, X_PRICE_BANDS.map((b) => ({ label: b.label, color: chartColors.priceBands[b.label] })), 108, 23);
+    const M = { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const cur = xYearCursor(p);
     const curPos = (cur.year - X.firstYear) + cur.frac;
     const xc = x0 + Math.min(1, curPos / (n - 1)) * pw;
 
-    xLegend(ctx, X_PRICE_BANDS.map((b) => ({ label: b.label, color: chartColors.priceBands[b.label] })), 114, 20);
     xYLabel(ctx, "Share of paid releases", y0, ph);
     const Y = xGridY(ctx, x0, y0, pw, ph, 100, [0, 25, 50, 75, 100], (v) => v + "%");
     xFrame(ctx, x0, y0, pw, ph);
-    xYearLabelsSpread(ctx, x0, y0 + ph + 38, pw);
+    xYearLabelsSpread(ctx, x0, y0 + ph + 40, pw);
 
     ctx.save();
     ctx.beginPath();
@@ -1290,7 +1542,7 @@ CHARTS.push({
     xBgTitle(ctx, this.title);
     if (!X.ready || !D.priceReview) return;
     const d = D.priceReview;
-    const M = { l: 120, r: 70, t: 180, b: 90 };
+    const M = { l: xPlotLeft(120), r: 60, t: 164, b: 90 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const xMax = 60;
 
@@ -1298,10 +1550,9 @@ CHARTS.push({
     const Y = xGridY(ctx, x0, y0, pw, ph, 100, [0, 20, 40, 60, 80, 100], (v) => v + "%");
     xFrame(ctx, x0, y0, pw, ph);
     // x-as: $0..$60
-    ctx.font = axisFont();
+    ctx.font = xAxisFont();
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = axis.color;
     for (let v = 0; v <= xMax + 1e-9; v += 10) {
       const x = x0 + (v / xMax) * pw;
       ctx.strokeStyle = C.grid;
@@ -1310,13 +1561,14 @@ CHARTS.push({
       ctx.moveTo(x, y0);
       ctx.lineTo(x, y0 + ph);
       ctx.stroke();
-      ctx.fillStyle = axis.color;
-      ctx.fillText("$" + v, x, y0 + ph + 36);
+      ctx.fillStyle = extraAxis.color;
+      ctx.fillText("$" + v, x, y0 + ph + 40);
     }
 
     // Punten vooraf in een offscreen canvas (65k dots anders elke frame te zwaar).
     const col = chartColors.priceReview.dot;
-    if (!this._buf || this._buf._color !== col) {
+    const geo = `${x0},${y0},${pw},${ph}`;
+    if (!this._buf || this._buf._color !== col || this._buf._geo !== geo) {
       const buf = document.createElement("canvas");
       buf.width = CW;
       buf.height = CH;
@@ -1325,13 +1577,14 @@ CHARTS.push({
       for (const pt of d.pts) {
         const x = x0 + (pt.x / xMax) * pw;
         const y = Y(pt.y);
-        const r = 1.4 + Math.min(3.6, Math.log10(Math.max(10, pt.r)) * 0.9);
-        b.globalAlpha = 0.45;
+        const r = 1.6 + Math.min(4.2, Math.log10(Math.max(10, pt.r)) * 1.05);
+        b.globalAlpha = 0.5;
         b.beginPath();
         b.arc(x, y, r, 0, Math.PI * 2);
         b.fill();
       }
       buf._color = col;
+      buf._geo = geo;
       this._buf = buf;
     }
 
@@ -1350,11 +1603,11 @@ CHARTS.push({
       ctx.moveTo(sweepX, y0);
       ctx.lineTo(sweepX, y0 + ph);
       ctx.stroke();
-      ctx.fillStyle = C.muted;
-      ctx.font = "500 22px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = X_SOFT;
+      ctx.font = "600 24px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText("up to $" + Math.round(((sweepX - x0) / pw) * xMax), Math.min(sweepX + 10, x0 + pw - 120), y0 - 12);
+      ctx.fillText("up to $" + Math.round(((sweepX - x0) / pw) * xMax), Math.min(sweepX + 10, x0 + pw - 150), y0 - 14);
     }
   },
 });
@@ -1370,12 +1623,14 @@ CHARTS.push(
     draw(p, cv) {
       const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title);
       if (!X.ready || !D.genreShare) return;
-      const n = X.years.length, M = { l: 120, r: 70, t: 180, b: 90 }, x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
+      const n = X.years.length;
+      const legendBottom = xLegend(ctx, D.genreShare.names.map((name, i) => ({ label: name, color: chartColors.genreShare[`series${i}`] })), 108, 23);
+      const M = { l: xPlotLeft(120), r: 60, t: Math.max(164, Math.ceil(legendBottom) + 26), b: 90 };
+      const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
       const cur = xYearCursor(p), cursorX = x0 + Math.min(1, ((cur.year - X.firstYear) + cur.frac) / n) * pw;
-      xLegend(ctx, D.genreShare.names.map((name, i) => ({ label: name, color: chartColors.genreShare[`series${i}`] })), 114, 19);
       xYLabel(ctx, "Share of releases", y0, ph);
       const Y = xGridY(ctx, x0, y0, pw, ph, 100, [0, 25, 50, 75, 100], (v) => v + "%");
-      xFrame(ctx, x0, y0, pw, ph); xYearLabelsSlot(ctx, x0, y0 + ph + 38, pw, n);
+      xFrame(ctx, x0, y0, pw, ph); xYearLabelsSlot(ctx, x0, y0 + ph + 40, pw, n);
       ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, Math.max(0, cursorX - x0), ph); ctx.clip();
       const xs = X.years.map((_, i) => x0 + (i + 0.5) * pw / n), cumulative = new Array(n).fill(0);
       for (let series = 0; series < D.genreShare.names.length; series++) {
@@ -1390,28 +1645,32 @@ CHARTS.push(
     },
   },
   {
-    id: "genreRace", category: 0, title: "Genre bar race - games released per year", fileBase: "steam_genre_bar_race",
+    id: "genreRace", category: 0, title: "Genre bar race - cumulative games released", fileBase: "steam_genre_bar_race",
     colors: [{ key: "bar", label: "Color", def: "#66c0f4" }],
-    hint: "Top genres by releases per year; a game can count for every genre Steam lists for it.",
-    prepare: prepGenreRace, foot: () => `Counts per release year; games can count in several genres · top 12 overall · ${fmtInt(X.games.length)} releases through ${X.today}.`,
+    hint: "Cumulative releases per genre from 2003 through the current year; a game can count for every genre Steam lists for it.",
+    prepare: prepGenreRace, foot: () => `Cumulative counts from ${X.firstYear} through ${X.today}; games can count in several genres · top 12 overall · ${fmtInt(X.games.length)} releases.`,
     draw(p, cv) {
       const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title);
       if (!X.ready || !D.genreRace) return;
       const cur = xYearCursor(p), ya = cur.year, yb = Math.min(ya + 1, X.lastYear), ease = xEase(cur.frac), topN = 10;
-      const rows = D.genreRace.genres.map((genre) => ({ genre, a: D.genreRace.perYear.get(ya)?.get(genre) || 0, b: D.genreRace.perYear.get(yb)?.get(genre) || 0 }));
+      const rows = D.genreRace.genres.map((genre) => ({
+        genre,
+        a: D.genreRace.cumulative.get(ya)?.get(genre) || 0,
+        b: D.genreRace.cumulative.get(yb)?.get(genre) || 0,
+      }));
       const ranks = (key) => new Map(rows.slice().sort((a, b) => b[key] - a[key]).map((row, i) => [row.genre, i]));
       const ra = ranks("a"), rb = ranks("b");
       const shown = rows.map((row) => ({ ...row, pos: Math.min(topN, ra.get(row.genre)) * (1 - ease) + Math.min(topN, rb.get(row.genre)) * ease, value: row.a * (1 - ease) + row.b * ease }))
         .filter((row) => row.pos < topN - 0.02).sort((a, b) => a.pos - b.pos);
-      const M = { l: 360, r: 150, t: 250, b: 80 }, x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
+      const M = { l: 390, r: 170, t: 250, b: 80 }, x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
       const max = Math.max(1, ...rows.map((row) => Math.max(row.a, row.b))), rowH = ph / topN;
       ctx.textAlign = "left"; ctx.fillStyle = C.text; ctx.font = "800 76px 'Segoe UI', Arial, sans-serif"; ctx.fillText(String(ya), x0, 185);
-      ctx.fillStyle = C.muted; ctx.font = "500 26px 'Segoe UI', Arial, sans-serif"; ctx.fillText("games released per genre", x0, 220);
+      ctx.fillStyle = X_SOFT; ctx.font = "600 30px 'Segoe UI', Arial, sans-serif"; ctx.fillText(`games released per genre since ${X.firstYear}`, x0, 222);
       ctx.save(); ctx.beginPath(); ctx.rect(0, y0, CW, ph); ctx.clip();
       for (const row of shown) {
         const cy = y0 + rowH * (row.pos + 0.5), width = row.value / max * pw;
-        ctx.fillStyle = chartColors.genreRace.bar; ctx.globalAlpha = 0.9; xRoundRect(ctx, x0, cy - rowH * 0.31, width, rowH * 0.62, 6); ctx.fill(); ctx.globalAlpha = 1;
-        ctx.font = `600 ${Math.min(26, Math.floor(rowH * 0.48))}px 'Segoe UI', Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.fillText(xFitText(ctx, row.genre, x0 - 24), x0 - 16, cy + 1);
+        ctx.fillStyle = chartColors.genreRace.bar; ctx.globalAlpha = 0.9; xRoundRect(ctx, x0, cy - rowH * 0.31, width, rowH * 0.62, 7); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.font = `700 ${Math.min(32, Math.floor(rowH * 0.56))}px 'Segoe UI', Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.fillText(xFitText(ctx, row.genre, x0 - 24), x0 - 16, cy + 1);
         ctx.textAlign = "left"; ctx.fillText(fmtInt(Math.round(row.value)), x0 + width + 12, cy + 1);
       }
       ctx.restore();
@@ -1425,20 +1684,20 @@ CHARTS.push(
     draw: xDrawReviewMix,
   },
   {
-    id: "topReviewed", category: 2, title: "Most-reviewed games (current snapshot)", fileBase: "steam_most_reviewed_games",
+    id: "topReviewed", category: 2, animated: false, title: "Most-reviewed games (current snapshot)", fileBase: "steam_most_reviewed_games",
     colors: [{ key: "bar", label: "Color", def: chartColors.topReviewed.bar }],
     hint: "Top games by total review votes. Counts are snapshots and older games had more time to accumulate reviews.",
     prepare() {}, foot: () => "Review totals when the game data was fetched; not a historical series.",
     draw(p, cv) { const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title); if (X.ready) xDrawCategoryBars(ctx, xRankedGames((g) => g.total, 15), chartColors.topReviewed.bar, fmtInt, "", "Current review-total snapshot; age affects totals."); },
   },
   {
-    id: "reviewTiers", category: 2, title: "Games by Steam review tier", fileBase: "steam_review_tiers",
+    id: "reviewTiers", category: 2, animated: false, title: "Games by Steam review tier", fileBase: "steam_review_tiers",
     colors: [{ key: "bar", label: "Color", def: chartColors.reviewTiers.bar }],
     hint: "Distribution of games across Steam's review-summary descriptions, including games with no user reviews.",
     prepare() {}, foot: () => "Review summary descriptions at fetch time; games without a review description are omitted.", draw: xDrawReviewTiers,
   },
   {
-    id: "topPublishers", category: 2, title: "Top publishers by number of games", fileBase: "steam_top_publishers",
+    id: "topPublishers", category: 2, animated: false, title: "Top publishers by number of games", fileBase: "steam_top_publishers",
     colors: [{ key: "bar", label: "Color", def: chartColors.topPublishers.bar }],
     hint: "Top 20 publishers by catalog entries. One game can list multiple publishers.",
     prepare() {}, foot: () => `${fmtInt(D.publisherShare?.unique || 0)} unique publisher names in the catalog; the distribution has a long tail.`,
@@ -1446,23 +1705,23 @@ CHARTS.push(
   },
   {
     id: "publisherTimeline", category: 2, title: "Top publishers by release year", fileBase: "steam_top_publishers_by_year",
-    colors: [{ key: "color", label: "Color", def: chartColors.publisherTimeline.color }],
+    colors: Array.from({ length: 8 }, (_, i) => ({ key: `series${i}`, label: `Publisher ${i + 1}`, def: XPAL[i] })),
     hint: "Release counts per year for the eight most common publisher names; a game can count for more than one publisher.",
     prepare() {}, foot: () => `Top publishers across ${fmtInt(D.publisherShare?.unique || 0)} unique publisher names; first and current years are partial.`, draw: xDrawPublisherTimeline,
   },
   {
-    id: "topPlayers", category: 3, title: "Most players at last fetch", fileBase: "steam_players_last_fetch",
+    id: "topPlayers", category: 3, animated: false, title: "Most players at last fetch", fileBase: "steam_players_last_fetch",
     colors: [{ key: "bar", label: "Color", def: chartColors.topPlayers.bar }],
     hint: "Top 15 games by last_seen_players from the master data. Fetches happen at different times, so this is not a simultaneous live ranking.",
     prepare() {}, foot: () => "Player counts are measured during each game's fetch; observations are not simultaneous.",
     draw(p, cv) { const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title); if (X.ready) xDrawCategoryBars(ctx, xRankedGames((g) => g.players, 15), chartColors.topPlayers.bar, fmtInt, "", "Last recorded player-count value during fetch."); },
   },
   {
-    id: "avgPlayers", category: 3, title: "Most players by average snapshot count", fileBase: "steam_average_players",
+    id: "avgPlayers", category: 3, animated: false, title: "Most players by average snapshot count", fileBase: "steam_average_players",
     colors: [{ key: "bar", label: "Color", def: "#66c0f4" }],
     hint: "Games ranked by average_players across available player-count snapshots; coverage and fetch dates differ by game.",
     prepare() {}, foot: () => "Average of available snapshots; games have different numbers and dates of observations.",
-    draw(p, cv) { const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title); if (X.ready) xDrawCategoryBars(ctx, xRankedGames((g) => g.avgPlayers, 15), "#66c0f4", (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "", "Average of available fetch-time observations."); },
+    draw(p, cv) { const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title); if (X.ready) xDrawCategoryBars(ctx, xRankedGames((g) => g.avgPlayers, 15), chartColors.avgPlayers.bar, (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "", "Average of available fetch-time observations."); },
   },
   {
     id: "playersOverTime", category: 3, title: "Player-count snapshots over time", fileBase: "steam_player_snapshots_over_time",
@@ -1472,26 +1731,26 @@ CHARTS.push(
     draw: xDrawPlayersOverTime,
   },
   {
-    id: "playerLongTail", category: 3, title: "Long tail: latest player-count availability", fileBase: "steam_player_count_long_tail",
+    id: "playerLongTail", category: 3, animated: false, title: "Long tail: latest player-count availability", fileBase: "steam_player_count_long_tail",
     colors: ["zero", "positive", "unknown"].map((key) => ({ key, label: key, def: chartColors.playerLongTail[key] })),
     hint: "Counts distinguish zero at last fetch, a positive value, and no recorded value. Zero does not mean nobody ever played the game.",
     prepare() {}, foot: () => "One latest master snapshot per game; values may be from different fetch dates.", draw: xDrawPlayerTail,
   },
   {
-    id: "releaseHeatmap", category: 4, title: "Release calendar heatmap (year x month)", fileBase: "steam_release_calendar_heatmap",
+    id: "releaseHeatmap", category: 4, animated: false, title: "Release calendar heatmap (year x month)", fileBase: "steam_release_calendar_heatmap",
     colors: [{ key: "high", label: "High", def: chartColors.releaseHeatmap.high }],
     hint: "Release counts by calendar year and month. The 2003 Steam launch year and current year are partial.",
     prepare() {}, foot: () => `${fmtInt(X.games.length)} valid release dates through ${X.today}; future and invalid dates are excluded.`, draw: xDrawHeatmap,
   },
   {
-    id: "monthTotals", category: 4, title: "Releases by month of year", fileBase: "steam_releases_by_month",
+    id: "monthTotals", category: 4, animated: false, title: "Releases by month of year", fileBase: "steam_releases_by_month",
     colors: [{ key: "bar", label: "Color", def: "#66c0f4" }],
     hint: "Total valid release dates grouped by calendar month across all years; year lengths and catalog coverage vary.",
     prepare() {}, foot: () => "All valid released games up to today; 2003 and the current year are partial.",
     draw(p, cv) { const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title); if (X.ready) xDrawCategoryBars(ctx, MONTHS_FULL.map((label, i) => ({ label, value: D.monthCounts[i] })), chartColors.monthTotals.bar, fmtInt, "", "Total releases by month across all years."); },
   },
   {
-    id: "milestones", category: 4, title: "Catalog milestones", fileBase: "steam_catalog_milestones",
+    id: "milestones", category: 4, animated: false, title: "Catalog milestones", fileBase: "steam_catalog_milestones",
     colors: [{ key: "color", label: "Color", def: chartColors.milestones.color }],
     hint: "Dates when the 10,000th, 50,000th and 100,000th validly dated game in this dataset was released.",
     prepare() {}, foot: () => `Milestones depend on the catalog's available games and valid release dates up to ${X.today}.`, draw: xDrawMilestones,
@@ -1499,9 +1758,9 @@ CHARTS.push(
   {
     id: "genreTreemap", category: 0, title: "Genre treemap - games per genre", fileBase: "steam_genre_treemap",
     colors: [{ key: "base", label: "Color", def: "#66c0f4" }],
-    hint: "A game counts for every genre Steam lists for it. Tiles appear largest first; the top 30 genres + Other are shown.",
+    hint: "A game counts for every genre Steam lists for it. Tiles appear largest first; the top 12 genres + Other are shown.",
     useAxis: false, prepare: prepGenreTreemap,
-    foot: () => `${fmtInt(X.games.length)} valid releases through ${X.today} · games can count in several genres · top 30 + Other.`,
+    foot: () => `${fmtInt(X.games.length)} valid releases through ${X.today} · games can count in several genres · top 12 + Other.`,
     draw(p, cv) {
       const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title);
       if (!X.ready || !D.genreTreemap) return;
@@ -1511,11 +1770,60 @@ CHARTS.push(
         if (alpha <= 0) continue;
         ctx.globalAlpha = alpha; ctx.fillStyle = withAlpha(chartColors.genreTreemap.base, 0.28 + 0.62 * Math.sqrt(tile.value / max));
         ctx.fillRect(tile.x + 1.5, tile.y + 1.5, Math.max(0, tile.w - 3), Math.max(0, tile.h - 3));
-        const size = Math.min(26, Math.max(12, Math.floor(Math.min(tile.h * 0.28, tile.w * 0.085))));
-        ctx.fillStyle = C.text; ctx.font = `700 ${size}px 'Segoe UI', Arial, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-        if (tile.w > 46 && tile.h > 30) {
-          ctx.fillText(xFitText(ctx, tile.label, tile.w - 16), tile.x + 9, tile.y + size + 6);
-          if (tile.h > size + 34) { ctx.font = `500 ${Math.max(12, size - 6)}px 'Segoe UI', Arial, sans-serif`; ctx.fillText(fmtInt(tile.value), tile.x + 9, tile.y + size * 2 + 10); }
+        if (tile.w > 44 && tile.h > 28) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(tile.x + 2, tile.y + 2, tile.w - 4, tile.h - 4);
+          ctx.clip();
+          const pad = Math.min(9, Math.max(4, Math.round(tile.w * 0.05)));
+          const tx = tile.x + pad;
+          const maxTextW = Math.max(24, tile.w - pad - 6);
+          const setFont = (px) => { ctx.font = `700 ${px}px 'Segoe UI', Arial, sans-serif`; };
+          ctx.fillStyle = C.text; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+          const size = Math.min(40, Math.max(13, Math.floor(Math.min(tile.h * 0.26, tile.w * 0.18))));
+          setFont(size);
+          const vSize = Math.max(12, Math.round(size * 0.66));
+          if (ctx.measureText(tile.label).width <= maxTextW) {
+            ctx.fillText(tile.label, tx, tile.y + size + 7);
+            if (tile.h > size + 36) {
+              setFont(vSize);
+              ctx.fillText(fmtInt(tile.value), tx, tile.y + size + vSize + 16);
+            }
+          } else {
+            const words = tile.label.split(/\s+/);
+            let two = null;
+            if (words.length > 1) {
+              for (let px = Math.min(20, Math.max(11, Math.floor(tile.h * 0.34))); px >= 11 && !two; px--) {
+                setFont(px);
+                let best = null;
+                for (let k = 1; k < words.length; k++) {
+                  const a = words.slice(0, k).join(" "), b = words.slice(k).join(" ");
+                  const w = Math.max(ctx.measureText(a).width, ctx.measureText(b).width);
+                  if (w <= maxTextW && (!best || w < best.w)) best = { a, b, w: w, px: px };
+                }
+                if (best) two = best;
+              }
+            }
+            if (two) {
+              setFont(two.px);
+              ctx.fillText(two.a, tx, tile.y + two.px + 5);
+              ctx.fillText(two.b, tx, tile.y + two.px * 2 + 9);
+              if (tile.h > two.px * 2 + 34) {
+                const tv = Math.max(12, Math.round(two.px * 0.66));
+                setFont(tv);
+                ctx.fillText(fmtInt(tile.value), tx, tile.y + two.px * 2 + 9 + tv + 8);
+              }
+            } else {
+              setFont(size);
+              let small = size;
+              while (small > 11 && ctx.measureText(tile.label).width > maxTextW) {
+                small--;
+                setFont(small);
+              }
+              ctx.fillText(xFitText(ctx, tile.label, maxTextW), tx, tile.y + small + 7);
+            }
+          }
+          ctx.restore();
         }
         ctx.globalAlpha = 1;
       }

@@ -28,8 +28,6 @@ body {
 
 header {
   padding: 26px 34px 10px;
-  max-width: 1500px;
-  margin: 0 auto;
 }
 header h1 {
   margin: 0;
@@ -39,10 +37,11 @@ header h1 {
 header .sub { margin: 6px 0 0; color: var(--muted); font-size: 18px; }
 code { background: rgba(199, 213, 224, 0.12); border-radius: 4px; padding: 1px 5px; }
 
+/* Geen max-width-cap: de kaarten en canvassen gebruiken de volle
+ * vensterbreedte, zodat de grafieken groter zijn en de jaarlabels op de
+ * x-as meer ruimte krijgen. */
 main {
-  max-width: 1500px;
   min-width: 0;
-  margin: 0 auto;
   padding: 14px 34px 40px;
   display: flex;
   flex-direction: column;

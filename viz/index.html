@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steam games visualization</title>
-<link rel="stylesheet" href="static/style.css?v=3">
+<link rel="stylesheet" href="static/style.css?v=4">
 </head>
 <body>
 
@@ -27,8 +27,8 @@
       <button id="restartBtn" class="btn" title="Restart from the beginning">⟲ Restart</button>
 
       <label class="dur" for="durSlider">Duration
-        <input type="range" id="durSlider" min="10" max="120" step="5" value="30">
-        <output id="durVal" for="durSlider">30</output> s
+        <input type="range" id="durSlider" min="10" max="120" step="5" value="60">
+        <output id="durVal" for="durSlider">60</output> s
       </label>
 
       <span class="colors">
@@ -42,11 +42,11 @@
 
       <span class="axisgroup" title="X/Y axis values: size, bold, color and the y-axis label">
         <label class="as-size" for="axisSize">Axis
-          <input type="range" id="axisSize" min="10" max="44" step="1" value="20">
-          <output id="axisSizeVal" for="axisSize">20</output>
+          <input type="range" id="axisSize" min="10" max="44" step="1" value="26">
+          <output id="axisSizeVal" for="axisSize">26</output>
         </label>
         <label class="tick" for="axisBold">Bold
-          <input type="checkbox" id="axisBold" title="Axis values in bold">
+          <input type="checkbox" id="axisBold" title="Axis values in bold" checked>
         </label>
         <label class="color" for="axisColor">Color
           <input type="color" id="axisColor" value="#ffffff" title="Color of the axis values">
@@ -83,8 +83,8 @@
       <button id="yrRestartBtn" class="btn" title="Restart from the beginning">⟲ Restart</button>
 
       <label class="dur" for="yrDurSlider">Duration
-        <input type="range" id="yrDurSlider" min="10" max="120" step="5" value="30">
-        <output id="yrDurVal" for="yrDurSlider">30</output> s
+        <input type="range" id="yrDurSlider" min="10" max="120" step="5" value="60">
+        <output id="yrDurVal" for="yrDurSlider">60</output> s
       </label>
 
       <span class="colors">
@@ -95,11 +95,11 @@
 
       <span class="axisgroup" title="X/Y axis values of this chart (shared with the other charts)">
         <label class="as-size" for="yrAxisSize">Axis
-          <input type="range" id="yrAxisSize" min="10" max="44" step="1" value="20">
-          <output id="yrAxisSizeVal" for="yrAxisSize">20</output>
+          <input type="range" id="yrAxisSize" min="10" max="44" step="1" value="26">
+          <output id="yrAxisSizeVal" for="yrAxisSize">26</output>
         </label>
         <label class="tick" for="yrBold">Bold
-          <input type="checkbox" id="yrBold" title="Axis values in bold">
+          <input type="checkbox" id="yrBold" title="Axis values in bold" checked>
         </label>
         <label class="color" for="yrAxisColor">Color
           <input type="color" id="yrAxisColor" value="#ffffff" title="Color of the axis values">
@@ -127,7 +127,7 @@
 
 </main>
 
-<script src="static/app.js?v=4"></script>
-<script src="static/charts.js?v=2"></script>
+<script src="static/app.js?v=8"></script>
+<script src="static/charts.js?v=9"></script>
 </body>
 </html>

@@ -74,11 +74,14 @@ const chartColors = {
 };
 
 /* Stijl van de x-/y-aswaarden (ticklabels) + y-as-label (bv. Amount).
- * Instelbaar op de pagina en GEDEELD: elke grafiek (ook toekomstige)
- * gebruikt deze waarden via axisFont()/axis.color/axis.yLabel.
+ * Instelbaar op de pagina en GEDEELD tussen de twee hoofdgrafieken.
+ * Sinds 2026-12-20 default 26px bold Segoe UI (0,5 slag kleiner dan de
+ * eerdere 28px), gelijk aan de extra grafieken in charts.js; de
+ * jaar-labels op de x-as krijgen daar een kleinere, passend gemaakte maat
+ * (zie drawTimeline/drawYearly).
  * Het y-as-label staat standaard UIT (vraag 2026-10-10): de grote teller
  * met zijn bijschrift ("Games released in <jaar>") zegt al genoeg. */
-const axis = { size: 20, bold: false, color: C.text, yLabel: false };
+const axis = { size: 26, bold: true, color: C.text, yLabel: false };
 function axisFont() {
   return `${axis.bold ? 700 : 500} ${axis.size}px 'Segoe UI', Arial, sans-serif`;
 }
@@ -517,7 +520,7 @@ function drawTimeline(p) {
   const cv = el.timeline;
   const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
-  const M = { l: 120, r: 70, t: 235, b: 90 };
+  const M = { l: 130, r: 70, t: 235, b: 90 };
   const x0 = M.l, y0 = M.t;
   const pw = W - M.l - M.r, ph = H - M.t - M.b;
   const st = state;
@@ -582,6 +585,7 @@ function drawTimeline(p) {
    * zichtbaar en schuiven inkomende labels tijdens een zoom netjes vanaf
    * de rand naar binnen i.p.v. boven de grafiek te zweven. */
   const labelPad = axis.size + 8;      // ruimte voor het bovenste ticklabel
+  const yShift = Math.round(axis.size * 0.35);
   ctx.save();
   ctx.beginPath();
   ctx.rect(x0, y0, pw, ph);                             // plot: gridlijnen
@@ -597,25 +601,31 @@ function drawTimeline(p) {
     ctx.lineTo(x0 + pw, Y(v));
     ctx.stroke();
     ctx.fillStyle = axis.color;
-    ctx.fillText(fmtInt(v), x0 - 14, Y(v) + 7);
+    ctx.fillText(fmtInt(v), x0 - 14, Y(v) + yShift);
     ctx.globalAlpha = 1;
   }
   ctx.restore();
 
-  /* X-grid + jaarlabels (elke 2 jaar) */
+  /* X-as: elk jaar 2003..2026, gelijkmatig over de breedte (dezelfde
+   * jaar-slot-stijl als de per-jaar-grafiek). De oude 2-jaars x-grid is
+   * vervangen zodat alle jaartallen zichtbaar zijn. */
   const yStart = new Date(st.tMin).getUTCFullYear();
   const yEnd = new Date(st.tMax).getUTCFullYear();
-  ctx.font = axisFont();
+  const nYears = yEnd - yStart + 1;
+  const yearSlot = pw / nYears;
   ctx.textAlign = "center";
-  for (let yr = Math.ceil(yStart / 2) * 2; yr <= yEnd; yr += 2) {
-    const x = X(Date.UTC(yr, 0, 1));
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath();
-    ctx.moveTo(x, y0);
-    ctx.lineTo(x, y0 + ph);
-    ctx.stroke();
-    ctx.fillStyle = axis.color;
-    ctx.fillText(String(yr), x, y0 + ph + 30);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = axis.color;
+  ctx.font = axisFont();
+  const yearMaxW = ctx.measureText(String(yEnd)).width;
+  const yearGap = Math.max(6, Math.round(axis.size * 0.5));
+  let yearSize = axis.size;
+  if (yearMaxW > yearSlot - yearGap) {
+    yearSize = Math.max(10, Math.floor(axis.size * (yearSlot - yearGap) / yearMaxW));
+  }
+  ctx.font = `${axis.bold ? 700 : 500} ${yearSize}px 'Segoe UI', Arial, sans-serif`;
+  for (let i = 0; i < nYears; i++) {
+    ctx.fillText(String(yStart + i), x0 + yearSlot * (i + 0.5), y0 + ph + 38);
   }
 
   /* As-kader */
@@ -758,6 +768,7 @@ function drawYearly(p) {
   ctx.font = axisFont();
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
+  const yShift = Math.round(axis.size * 0.35);
   for (let v = 0; v <= ymax + 1e-9; v += yStep) {
     ctx.strokeStyle = C.grid;
     ctx.beginPath();
@@ -765,7 +776,7 @@ function drawYearly(p) {
     ctx.lineTo(x0 + pw, Y(v));
     ctx.stroke();
     ctx.fillStyle = axis.color;
-    ctx.fillText(fmtInt(v), x0 - 14, Y(v) + 7);
+    ctx.fillText(fmtInt(v), x0 - 14, Y(v) + yShift);
   }
 
   /* As-kader */
@@ -816,8 +827,9 @@ function drawYearly(p) {
   ctx.textAlign = "center";
   const lastYearText = String(rows[n - 1].year);
   const yearMaxW = ctx.measureText(lastYearText).width;
-  if (yearMaxW > slot - 6) {
-    const yearSize = Math.max(10, Math.floor(axis.size * (slot - 6) / yearMaxW));
+  const yearGap = Math.max(6, Math.round(axis.size * 0.5));
+  if (yearMaxW > slot - yearGap) {
+    const yearSize = Math.max(10, Math.floor(axis.size * (slot - yearGap) / yearMaxW));
     ctx.font = `${axis.bold ? 700 : 500} ${yearSize}px 'Segoe UI', Arial, sans-serif`;
   }
   for (let i = 0; i < n; i++) {
@@ -852,11 +864,11 @@ const anims = {
                    "steam_games_released_per_year", animEl.yearly),
 };
 
-function registerExtraChart(def, canvas, ui) {
+function registerExtraChart(def, canvas, ui, axisTarget) {
   const anim = makeAnim(def.id, canvas, (p) => def.draw(p, canvas), def.fileBase, ui);
   anims[def.id] = anim;
   allColorInputs.push(...ui.colorInputs);
-  if (ui.axisGroup) bindAxisGroup(ui.axisGroup);
+  if (ui.axisGroup) bindAxisGroup(ui.axisGroup, axisTarget);
   bindAnimControls(anim);
   return anim;
 }
@@ -866,7 +878,7 @@ function makeAnim(name, canvas, draw, fileBase, ui) {
     name, canvas, draw, fileBase, ui,
     playing: false,
     elapsed: 0,          // ms "animatietijd" (1 cyclus = durMs + END_PAUSE_MS)
-    durMs: 30000,
+    durMs: 60000,
     p: 0,                // laatst getekende p (voor hertekenen bij stijlwijziging)
     lastTs: 0,
     recording: false,
@@ -918,45 +930,49 @@ function redrawCharts() {
  * van hen. */
 const axisGroups = [];
 
-/* Koppel een as-config-regel (grootte/vet/kleur/y-label) aan de gedeelde
- * axis-instellingen. Zo werkt dezelfde config boven elke grafiek (en elke
- * toekomstige grafiek die hem toevoegt). */
-function bindAxisGroup(g) {
+/* Koppel een as-config-regel (grootte/vet/kleur/y-label) aan een axis-state.
+ * Standaard de gedeelde `axis` van de twee hoofgrafieken; de extra grafieken
+ * geven hun eigen `extraAxis` mee zodat hun YouTube-vriendelijke defaults
+ * (28px bold) los staan van de ongewijzigde hoofgrafieken. */
+function bindAxisGroup(g, target) {
+  const axisState = target || axis;
+  g._axisTarget = axisState;
   axisGroups.push(g);
   g.size.addEventListener("input", () => {
     if (anyRecording()) return;
-    axis.size = +g.size.value;
+    axisState.size = +g.size.value;
     syncAxisUI();
     redrawCharts();
   });
   g.bold.addEventListener("change", () => {
     if (anyRecording()) return;
-    axis.bold = g.bold.checked;
+    axisState.bold = g.bold.checked;
     syncAxisUI();
     redrawCharts();
   });
   g.color.addEventListener("input", () => {
     if (anyRecording()) return;
-    axis.color = g.color.value;
+    axisState.color = g.color.value;
     syncAxisUI();
     redrawCharts();
   });
   g.ylabel.addEventListener("change", () => {
     if (anyRecording()) return;
-    axis.yLabel = g.ylabel.checked;
+    axisState.yLabel = g.ylabel.checked;
     syncAxisUI();
     redrawCharts();
   });
 }
 
-/* Spiegel de gedeelde axis-instellingen naar alle regelaars op de pagina. */
+/* Spiegel elke axis-state naar de regelaars die eraan gekoppeld zijn. */
 function syncAxisUI() {
   for (const g of axisGroups) {
-    g.size.value = axis.size;
-    if (g.sizeVal) g.sizeVal.value = axis.size;
-    g.bold.checked = axis.bold;
-    g.color.value = axis.color;
-    g.ylabel.checked = axis.yLabel;
+    const axisState = g._axisTarget || axis;
+    g.size.value = axisState.size;
+    if (g.sizeVal) g.sizeVal.value = axisState.size;
+    g.bold.checked = axisState.bold;
+    g.color.value = axisState.color;
+    g.ylabel.checked = axisState.yLabel;
   }
 }
 

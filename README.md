@@ -568,10 +568,13 @@ animatiegrafieken uit de CSV-tabellen in `data/` (geen GIF — de animatie speel
 live af en je exporteert een **MP4**). De twee hoofdgrafieken blijven bovenaan
 staan:
 
-Elke grafiek heeft zijn **eigen** ▶ Play/pause, ⟲ Restart, instelbare
-**Duration** (10–120 s) en **⬇ Export MP4**-knop (neemt één volledige cyclus
-op via canvas + MediaRecorder — **geen ffmpeg nodig**); de animatie houdt aan
-het eind 10 s de eindstand vast voordat de cyclus opnieuw begint.
+Elke animatiegrafiek heeft zijn **eigen** ▶ Play/pause, ⟲ Restart, instelbare
+**Duration** (10–120 s, standaard **60 s**) en **⬇ Export MP4**-knop (neemt
+één volledige cyclus op via canvas + MediaRecorder — **geen ffmpeg nodig**);
+de animatie houdt aan het eind 10 s de eindstand vast voordat de cyclus
+opnieuw begint. Grafieken die een **snapshot** zijn (zonder animatie) verbergen
+▶ Play/pause, ⟲ Restart en Duration; daar blijven de kleur-/as-instellingen en
+⬇ Export MP4 staan.
 
 - **Amount of Steam games over time** — cumulatieve tijdlijn: het aantal games
   (appids uit `games.csv`) dat tot elke releasedatum is uitgekomen. De
@@ -598,16 +601,54 @@ en publishers), **Players & the long tail** (spelerstellingen, snapshots en
 beschikbaarheid) en **Season & calendar** (releaseheatmap, maandtotalen en
 catalogusmijlpalen). Deze grafieken gebruiken waar nodig `game_genres.csv`,
 `game_categories.csv`, `game_publishers.csv` en `games_extra_info.csv` naast
-`games.csv`.
+`games.csv`. De **genre bar-race** telt cumulatief: elke balk toont de som van
+alle releases in dat genre vanaf 2003 t/m het jaar dat de cursor aanwijst.
+Ook de **prijsverdeling** telt cumulatief over releasedatum (2003 t/m de
+cursor), toont groot in blauw alleen de maand en het jaar (bijv. "July-2014")
+en heeft een dynamische y-as die meeschaalt met de hoogste cumulatieve balk.
+
+De grafieken zijn ingericht voor 1080p-videoframes: legenda's staan in
+grotere, heldere bold Segoe UI (en wrappen in gebalanceerde rijen als ze niet
+naast elkaar passen), de x-/y-aswaarden zijn Segoe UI bold (standaard 26px)
+en alle grafieken met jaartallen op de x-as tonen **elk jaar 2003 t/m 2026**
+— geen overgeslagen jaren of gaten meer. Die jaartallen gebruiken dezelfde
+slot-stijl als de free-to-play-grafiek (als voorbeeld) met een passende
+tussenruimte: het lettertype krimpt automatisch mee (standaard 19px bold op
+de per-jaar-kolomgrafiek, 20–21px bold op de overige jaargrafieken) zodat er
+steeds ±13–15px lucht tussen de jaren zit en de rij niet chaotisch wordt.
+Horizontale balken krijgen een labelkolom op maat zodat game- en
+categorienamen niet meer afgekapt worden, en de y-as-titels zijn groter
+wanneer de **Y label**-toggle aanstaat. Verdere layoutverbeteringen:
+`xNiceScale` laat lijn-/scatter-/kolomgrafieken de plothoogte beter
+benutten, de speler-snapshots-grafiek heeft datum-ticklijnen op de x-as plus
+markers en een legenda met spelnamen, de releaseheatmap vult de breedte met
+grotere maand-/jaarlabels, en de genre-treemap toont de top 12 + Other met
+een gerepareerde squarify-indeling (geen overlappende tegels meer) en labels
+die binnen de tegel passen (met woordafbreking waar nodig). Kleurkiezers van
+de average-players-, publisher-timeline- en player-snapshots-grafiek werken
+nu ook echt (per serie/naam). Ook de twee hoofdgrafieken bovenaan gebruiken
+dezelfde bold aslabels; de tijdlijn toont nu 2003 t/m 2026 als gelijkmatig
+verdeelde jaar-labels (de oude 2-jaars x-labels en bijbehorende verticale
+x-gridlijnen zijn daarmee vervangen) en de per-jaar-grafiek maakt de
+jaartallen iets duidelijker (19px bold, alle jaren zichtbaar).
+
+De pagina gebruikt de volle vensterbreedte: `header` en `main` hebben geen
+1500px-max-width meer, dus de kaarten en canvassen schalen mee in plaats van
+met lege zijbalken gecentreerd te staan. Daardoor zijn de grafieken op brede
+schermen groter en krijgen de jaartallen op de x-as meer ruimte. De
+canvas-resolutie (en daarmee de MP4-export) blijft ongewijzigd 1600×900
+(16:9); alleen de weergave op de pagina groeit mee.
 
 Donker thema; de **hele interface is Engels**. Kleuren zijn **per grafiek**
 instelbaar: boven de tijdlijn **Line** (lijn/oppervlak + teller) en
 **Accent** (stip); boven de per-jaar-grafiek een eigen **Color** (alle
 kolommen). Elke grafiek heeft daarnaast zijn eigen rij met
 **Axis** (grootte 10–44), **Bold** en **Color** voor de x-/y-aswaarden,
-plus een **Y label** toggle (verbergt bv. het label "Amount"). Die
-as-instellingen zijn gedeeld: ze werken op alle grafieken (ook
-toekomstige), en worden tijdens een MP4-opname op slot gezet.
+plus een **Y label** toggle (verbergt bv. het label "Amount"). De twee
+hoofdgrafieken delen hun as-instellingen met elkaar (default 26px, bold,
+gelijk aan de extra grafieken); de extra grafieken delen een eigen
+`extraAxis` (default 26px, bold). Alle instellingen worden tijdens een
+MP4-opname op slot gezet.
 
 Draaien (fetch op de CSV werkt niet vanaf `file://`, dus via een lokale
 server):
