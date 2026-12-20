@@ -58,7 +58,7 @@ python -m http.server 8090
 
 - Moet via een lokale server (`file://` werkt niet: de pagina fetcht
   `../data/games.csv`). Na een nieuwe `jsonl_to_table.py`-run: tabblad verversen.
-- Twee grafieken, elk met eigen Play / Restart / Duration / Export MP4:
+- Twee grafieken, elk met eigen Play / Restart / Duration / Layout (Default / Blackbars 9:16) / Export MP4:
   - **Amount of Steam games over time** → `steam_games_released_timeline.mp4`
   - **Games released per year** → `steam_games_released_per_year.mp4`
 - Houd het tabblad zichtbaar tijdens een MP4-opname. Kan de browser geen MP4

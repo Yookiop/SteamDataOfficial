@@ -171,6 +171,27 @@ main > .card > .controls {
   font-size: 17px;
   font-weight: 600;
 }
+.layout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.layout select {
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.layout select:hover { border-color: var(--ui-accent); }
+.layout select:disabled { opacity: 0.45; cursor: default; }
 .dur input[type="range"] {
   width: 180px;
   height: 8px;

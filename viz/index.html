@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steam games visualization</title>
-<link rel="stylesheet" href="static/style.css?v=4">
+<link rel="stylesheet" href="static/style.css?v=5">
 </head>
 <body>
 
@@ -29,6 +29,13 @@
       <label class="dur" for="durSlider">Duration
         <input type="range" id="durSlider" min="10" max="120" step="5" value="60">
         <output id="durVal" for="durSlider">60</output> s
+      </label>
+
+      <label class="layout" for="timelineLayout" title="Default = full 16:9 frame; Blackbars = compact centered 9:16 column with black side bars for YouTube Shorts">Layout
+        <select id="timelineLayout">
+          <option value="default">Default</option>
+          <option value="blackbars">Blackbars (9:16)</option>
+        </select>
       </label>
 
       <span class="colors">
@@ -87,6 +94,13 @@
         <output id="yrDurVal" for="yrDurSlider">60</output> s
       </label>
 
+      <label class="layout" for="yrLayout" title="Default = full 16:9 frame; Blackbars = compact centered 9:16 column with black side bars for YouTube Shorts">Layout
+        <select id="yrLayout">
+          <option value="default">Default</option>
+          <option value="blackbars">Blackbars (9:16)</option>
+        </select>
+      </label>
+
       <span class="colors">
         <label class="color" for="yearlyColor">Color
           <input type="color" id="yearlyColor" value="#66c0f4" title="Color of the bars of this chart">
@@ -127,7 +141,7 @@
 
 </main>
 
-<script src="static/app.js?v=9"></script>
-<script src="static/charts.js?v=11"></script>
+<script src="static/app.js?v=11"></script>
+<script src="static/charts.js?v=13"></script>
 </body>
 </html>

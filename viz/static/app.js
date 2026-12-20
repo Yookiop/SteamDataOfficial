@@ -50,6 +50,18 @@ const C = {
   muted: "#8ba2b6",                  // bijschriften (subtitel, datumlabel)
 };
 
+/* ---------- Layouts per grafiek (default / blackbars) ----------
+ * default   = de bestaande 1600×900 over de volle breedte.
+ * blackbars = de grafiek staat compact in een gecentreerde 9:16-kolom
+ *             (506×900) met zwarte zijbalken eromheen — bedoeld om er
+ *             YouTube Shorts van te knippen. Alle tekenfuncties lezen
+ *             chartView.w / chartView.compact; charts.js krijgt CW/CH via
+ *             setExtraChartViewport(). */
+const CHART_W = 1600, CHART_H = 900;
+const BLACKBAR_W = Math.round(CHART_H * 9 / 16);            // 506
+const BLACKBAR_X = Math.round((CHART_W - BLACKBAR_W) / 2);  // 547
+const chartView = { compact: false, w: CHART_W, h: CHART_H, x: 0 };
+
 /* Kleuren per grafiek (NIET gedeeld): elke grafiek heeft eigen kleurkiezer(s). */
 const chartColors = {
   timeline: { line: "#66c0f4", accent: "#e74c3c" },
@@ -82,8 +94,130 @@ const chartColors = {
  * Het y-as-label staat standaard UIT (vraag 2026-10-10): de grote teller
  * met zijn bijschrift ("Games released in <jaar>") zegt al genoeg. */
 const axis = { size: 26, bold: true, color: C.text, yLabel: false };
+function axisPixels(axisState) {
+  return chartView.compact ? Math.max(10, Math.round(axisState.size * 0.62)) : axisState.size;
+}
 function axisFont() {
-  return `${axis.bold ? 700 : 500} ${axis.size}px 'Segoe UI', Arial, sans-serif`;
+  return `${axis.bold ? 700 : 500} ${axisPixels(axis)}px 'Segoe UI', Arial, sans-serif`;
+}
+
+/* Jaar-tick-indices voor de x-as: normaal elk jaar, in blackbars elke 5 jaar
+ * (+ het laatste jaar als dat ver genoeg van de vorige tick af ligt). */
+function yearTickIndices(n, compact) {
+  if (!compact) {
+    const all = [];
+    for (let i = 0; i < n; i++) all.push(i);
+    return all;
+  }
+  const out = [];
+  for (let i = 0; i < n; i += 5) out.push(i);
+  const last = n - 1;
+  if (out[out.length - 1] !== last && last - out[out.length - 1] >= 3) out.push(last);
+  return out;
+}
+
+/* Gecentreerde compacte titel: 1 of 2 regels, lettergrootte krimpt tot hij
+ * past. Tekent op de huidige ctx (in blackbars al naar de middenkolom geschoven). */
+function drawCompactTitle(ctx, title) {
+  const maxW = chartView.w - 36;
+  let px = 24, lines = null;
+  for (; px >= 14; px--) {
+    ctx.font = `700 ${px}px 'Segoe UI', Arial, sans-serif`;
+    const words = String(title).split(/\s+/);
+    const rows = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (!cur || ctx.measureText(test).width <= maxW) cur = test;
+      else { rows.push(cur); cur = w; }
+    }
+    if (cur) rows.push(cur);
+    if (rows.length <= 2 && rows.every((r) => ctx.measureText(r).width <= maxW)) { lines = rows; break; }
+  }
+  if (!lines) { px = 14; lines = [String(title)]; }
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = C.text;
+  ctx.font = `700 ${px}px 'Segoe UI', Arial, sans-serif`;
+  const cx = chartView.w / 2;
+  if (lines.length === 1) ctx.fillText(lines[0], cx, 44);
+  else { ctx.fillText(lines[0], cx, 31); ctx.fillText(lines[1], cx, 56); }
+  ctx.restore();
+}
+
+/* Compacte jaar-voortgangsbalk (mini-tijdlijn zoals in de prijsverdeling):
+ * track met marker, het lopende jaar erboven en eerste/laatste jaar eronder. */
+function drawYearProgressBar(ctx, x0, pw, y, p, year, firstYear, lastYear) {
+  const trackH = 5;
+  const xCur = x0 + pw * Math.max(0, Math.min(1, p));
+  ctx.save();
+  ctx.fillStyle = "rgba(199,213,224,0.16)";
+  ctx.fillRect(x0, y - trackH / 2, pw, trackH);
+  if (xCur > x0 + 0.5) {
+    ctx.fillStyle = "#66c0f4";
+    ctx.fillRect(x0, y - trackH / 2, xCur - x0, trackH);
+  }
+  ctx.fillStyle = "#66c0f4";
+  ctx.beginPath();
+  ctx.moveTo(xCur, y - 1);
+  ctx.lineTo(xCur - 7, y - 13);
+  ctx.lineTo(xCur + 7, y - 13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = C.text;
+  ctx.font = "700 16px 'Segoe UI', Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(String(year), Math.min(Math.max(xCur, x0 + 20), x0 + pw - 20), y - 17);
+  ctx.fillStyle = "#b7c8d8";
+  ctx.font = "600 12px 'Segoe UI', Arial, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(String(firstYear), x0, y + 18);
+  ctx.textAlign = "right";
+  ctx.fillText(String(lastYear), x0 + pw, y + 18);
+  ctx.restore();
+}
+
+/* Tekent één grafiek in de layout van `anim` ("default" of "blackbars").
+ * In blackbars wordt de canvas zwart gevuld en tekent de grafiek in de
+ * gecentreerde 9:16-kolom met virtuele breedte 506. */
+function renderWithChartLayout(anim, canvas, drawFn) {
+  if (anim.layout !== "blackbars") {
+    /* Default-layout: exact de oude teken-sequentie (geen save/restore om de
+     * draw heen) zodat bestaande renders pixel-identiek blijven. */
+    chartView.compact = false;
+    chartView.w = canvas.width;
+    chartView.h = canvas.height;
+    chartView.x = 0;
+    if (window.setExtraChartViewport) window.setExtraChartViewport(canvas.width, canvas.height);
+    drawFn();
+    return;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(BLACKBAR_X, 0);
+  ctx.beginPath();
+  ctx.rect(0, 0, BLACKBAR_W, canvas.height);
+  ctx.clip();
+  chartView.compact = true;
+  chartView.w = BLACKBAR_W;
+  chartView.h = canvas.height;
+  chartView.x = BLACKBAR_X;
+  if (window.setExtraChartViewport) window.setExtraChartViewport(BLACKBAR_W, canvas.height);
+  try {
+    drawFn();
+  } finally {
+    if (window.setExtraChartViewport) window.setExtraChartViewport(CHART_W, CHART_H);
+    chartView.compact = false;
+    chartView.w = CHART_W;
+    chartView.h = CHART_H;
+    chartView.x = 0;
+    ctx.restore();
+  }
 }
 
 /* '#rrggbb' + alpha -> 'rgba(r,g,b,a)' (voor het oppervlak onder de lijn). */
@@ -133,6 +267,7 @@ const animEl = {
     exportBtn: document.getElementById("exportBtn"),
     exportStatus: document.getElementById("exportStatus"),
     recBadge: document.getElementById("recBadge"),
+    layout: document.getElementById("timelineLayout"),
   },
   yearly: {
     playBtn: document.getElementById("yrPlayBtn"),
@@ -142,6 +277,7 @@ const animEl = {
     exportBtn: document.getElementById("yrExportBtn"),
     exportStatus: document.getElementById("yrExportStatus"),
     recBadge: document.getElementById("yrRecBadge"),
+    layout: document.getElementById("yrLayout"),
   },
 };
 
@@ -517,6 +653,7 @@ async function loadData() {
  * Tijdlijn-tekenen (per frame: p in [0,1) over de hele tijdsas)
  * ===================================================================== */
 function drawTimeline(p) {
+  if (chartView.compact) return drawTimelineCompact(p);
   const cv = el.timeline;
   const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
@@ -699,6 +836,7 @@ function drawTimeline(p) {
  * zodat de vroege jaren groot in beeld staan i.p.v. onzichtbare streepjes.
  * ===================================================================== */
 function drawYearly(p) {
+  if (chartView.compact) return drawYearlyCompact(p);
   const cv = el.yearly;
   const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
@@ -850,6 +988,233 @@ function drawYearly(p) {
 }
 
 /* =====================================================================
+ * Compacte (blackbars) varianten van de twee hoofdgrafieken
+ * ---------------------------------------------------------------------
+ * 506×900 in de gecentreerde 9:16-kolom: kleinere kop, jaarlabels elke
+ * 5 jaar en (bij de per-jaar-grafiek) een mini-jaarbalk i.p.v. alle
+ * getallen boven de kolommen. De animatie-/as-logica is gelijk aan de
+ * default-versie hierboven; de default-code blijft ongewijzigd.
+ * ===================================================================== */
+function drawTimelineCompact(p) {
+  const cv = el.timeline;
+  const ctx = cv.getContext("2d");
+  const W = chartView.w, H = chartView.h;
+  const M = { l: 74, r: 22, t: 180, b: 74 };
+  const x0 = M.l, y0 = M.t, pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const st = state;
+  const X = (t) => x0 + ((t - st.tMin) / (st.tMax - st.tMin)) * pw;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  drawCompactTitle(ctx, "Amount of Steam games over time");
+
+  const tCur = st.tMin + p * (st.tMax - st.tMin);
+  const idx = upperBound(st.relTimes, tCur);
+  const curCount = smoothCount(tCur);
+
+  const transW = Y_TRANS_MS / anims.timeline.durMs;
+  const ySteps = mergeYTrans(st.yTrans, transW);
+  const trans = yTransitionAt(ySteps, p);
+  const transE = trans ? Math.min(1, (p - trans.p) / transW) : 0;
+  const zoomed = trans
+    ? trans.from + (trans.to - trans.from) * (transE * transE * (3 - 2 * transE))
+    : (ySteps.length ? ySteps[0].from : yCeil(curCount * 1.05));
+  const ymax = Math.max(zoomed, curCount * 1.03);
+  const Y = (v) => y0 + ph - (v / ymax) * ph;
+
+  const ticks = new Map();
+  if (trans) {
+    const e = transE * transE * (3 - 2 * transE);
+    for (const v of yTicks(trans.from)) ticks.set(v, 1 - e);
+    for (const v of yTicks(trans.to)) ticks.set(v, Math.min(1, (ticks.get(v) || 0) + e));
+  } else {
+    for (const v of yTicks(ymax)) ticks.set(v, 1);
+  }
+  const axPx = axisPixels(axis);
+  ctx.font = `700 ${axPx}px 'Segoe UI', Arial, sans-serif`;
+  ctx.textAlign = "right";
+  const labelPad = axPx + 6;
+  const yShift = Math.round(axPx * 0.35);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, y0, pw, ph);
+  ctx.rect(0, y0 - labelPad, x0, ph + labelPad + 18);
+  ctx.clip();
+  for (const [v, a] of ticks) {
+    if (a < 0.02) continue;
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0, Y(v));
+    ctx.lineTo(x0 + pw, Y(v));
+    ctx.stroke();
+    ctx.fillStyle = axis.color;
+    ctx.fillText(fmtInt(v), x0 - 8, Y(v) + yShift);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+
+  const yStart = new Date(st.tMin).getUTCFullYear();
+  const yEnd = new Date(st.tMax).getUTCFullYear();
+  const nYears = yEnd - yStart + 1;
+  const yearSlot = pw / nYears;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = axis.color;
+  ctx.font = `${axis.bold ? 700 : 500} ${axPx}px 'Segoe UI', Arial, sans-serif`;
+  for (const i of yearTickIndices(nYears, true)) {
+    ctx.fillText(String(yStart + i), x0 + yearSlot * (i + 0.5), y0 + ph + 30);
+  }
+
+  ctx.strokeStyle = C.axis;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x0, y0 + ph);
+  ctx.lineTo(x0 + pw, y0 + ph);
+  ctx.stroke();
+
+  if (idx > 0) {
+    ctx.beginPath();
+    ctx.moveTo(x0, Y(0));
+    for (let i = 0; i < idx; i++) ctx.lineTo(X(st.relTimes[i]), Y(st.relCounts[i]));
+    ctx.lineTo(X(tCur), Y(curCount));
+    ctx.lineTo(X(tCur), Y(0));
+    ctx.closePath();
+    ctx.fillStyle = withAlpha(chartColors.timeline.line, 0.22);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x0, Y(0));
+    for (let i = 0; i < idx; i++) ctx.lineTo(X(st.relTimes[i]), Y(st.relCounts[i]));
+    ctx.lineTo(X(tCur), Y(curCount));
+    ctx.strokeStyle = chartColors.timeline.line;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(X(tCur), Y(0));
+  ctx.lineTo(X(tCur), Y(0) - ph);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(X(tCur), Y(curCount), 7, 0, Math.PI * 2);
+  ctx.fillStyle = chartColors.timeline.accent;
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = C.bg;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = chartColors.timeline.line;
+  ctx.font = "800 48px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(fmtInt(Math.round(curCount)), x0, 112);
+  ctx.font = "500 18px 'Segoe UI', Arial, sans-serif";
+  ctx.fillStyle = C.muted;
+  ctx.fillText("Games released up to " + fmtMonthYear(tCur), x0, 138);
+}
+
+function drawYearlyCompact(p) {
+  const cv = el.yearly;
+  const ctx = cv.getContext("2d");
+  const W = chartView.w, H = chartView.h;
+  const M = { l: 74, r: 22, t: 198, b: 74 };
+  const x0 = M.l, y0 = M.t, pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const st = state;
+  const rows = st.yearly;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  drawCompactTitle(ctx, "Games released per year");
+  if (!rows.length) return;
+
+  const tCur = st.tMin + p * (st.tMax - st.tMin);
+  const { vals, max, total } = yearValuesAt(tCur);
+  const transW = Y_TRANS_MS / anims.yearly.durMs;
+  const ySteps = mergeYTrans(st.yearlyTrans, transW);
+  const trans = yTransitionAt(ySteps, p);
+  const e = trans ? Math.min(1, (p - trans.p) / transW) : 0;
+  const zoomed = trans
+    ? trans.from + (trans.to - trans.from) * (e * e * (3 - 2 * e))
+    : (ySteps.length ? ySteps[0].from : yearYCeil(max * 1.08));
+  const ymax = Math.max(zoomed, max * 1.03);
+  const Y = (v) => y0 + ph - (v / ymax) * ph;
+
+  const axPx = axisPixels(axis);
+  const yStep = niceStep(ymax / 6);
+  ctx.font = `700 ${axPx}px 'Segoe UI', Arial, sans-serif`;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "alphabetic";
+  const yShift = Math.round(axPx * 0.35);
+  for (let v = 0; v <= ymax + 1e-9; v += yStep) {
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath();
+    ctx.moveTo(x0, Y(v));
+    ctx.lineTo(x0 + pw, Y(v));
+    ctx.stroke();
+    ctx.fillStyle = axis.color;
+    ctx.fillText(fmtInt(v), x0 - 8, Y(v) + yShift);
+  }
+
+  ctx.strokeStyle = C.axis;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x0, y0 + ph);
+  ctx.lineTo(x0 + pw, y0 + ph);
+  ctx.stroke();
+
+  const n = rows.length;
+  const slot = pw / n;
+  const barW = slot * 0.62;
+  ctx.textAlign = "center";
+  ctx.fillStyle = chartColors.yearly.color;
+  for (let i = 0; i < n; i++) {
+    if (vals[i] <= 0) continue;
+    const cx = x0 + slot * (i + 0.5);
+    ctx.fillRect(cx - barW / 2, Y(vals[i]), barW, y0 + ph - Y(vals[i]));
+  }
+
+  /* Alleen het getal van de lopende kolom (alle 24 getallen passen niet in
+   * 506px); de y-as en de mini-jaarbalk dragen de rest van het verhaal. */
+  const curYear = new Date(tCur).getUTCFullYear();
+  const curIdx = Math.max(0, Math.min(n - 1, curYear - rows[0].year));
+  if (vals[curIdx] > 0) {
+    const cx = x0 + slot * (curIdx + 0.5);
+    const txt = fmtInt(Math.round(vals[curIdx]));
+    ctx.font = "700 14px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = C.text;
+    ctx.textAlign = cx > x0 + pw - 28 ? "right" : "center";
+    ctx.fillText(txt, cx > x0 + pw - 28 ? x0 + pw : cx, Math.max(y0 + 16, Y(vals[curIdx]) - 8));
+  }
+
+  ctx.fillStyle = axis.color;
+  ctx.textAlign = "center";
+  ctx.font = `${axis.bold ? 700 : 500} ${axPx}px 'Segoe UI', Arial, sans-serif`;
+  for (const i of yearTickIndices(n, true)) {
+    ctx.fillText(String(rows[i].year), x0 + slot * (i + 0.5), y0 + ph + 30);
+  }
+
+  drawYearProgressBar(ctx, x0, pw, 166, p, curYear, rows[0].year, rows[n - 1].year);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = chartColors.yearly.color;
+  ctx.font = "800 48px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(fmtInt(Math.round(total)), x0, 104);
+  ctx.font = "500 18px 'Segoe UI', Arial, sans-serif";
+  ctx.fillStyle = C.muted;
+  ctx.fillText("Total games released", x0, 128);
+}
+
+/* =====================================================================
  * Afspelen (per grafiek een eigen animatie)
  * ===================================================================== */
 
@@ -874,8 +1239,9 @@ function registerExtraChart(def, canvas, ui, axisTarget) {
 }
 
 function makeAnim(name, canvas, draw, fileBase, ui) {
-  return {
-    name, canvas, draw, fileBase, ui,
+  const anim = {
+    name, canvas, fileBase, ui,
+    layout: "default",   // "default" | "blackbars" (per grafiek te wisselen)
     playing: false,
     elapsed: 0,          // ms "animatietijd" (1 cyclus = durMs + END_PAUSE_MS)
     durMs: 60000,
@@ -887,6 +1253,8 @@ function makeAnim(name, canvas, draw, fileBase, ui) {
     mediaRec: null,
     chunks: [],
   };
+  anim.draw = (p) => renderWithChartLayout(anim, canvas, () => draw(p));
+  return anim;
 }
 
 function anyRecording() {
@@ -1002,6 +1370,14 @@ function bindAnimControls(anim) {
     if (anim.recording) stopExport(anim, true);  // knop = annuleren tijdens opname
     else startExport(anim);
   });
+  if (ui.layout) {
+    ui.layout.value = anim.layout;
+    ui.layout.addEventListener("change", () => {
+      if (anyRecording()) { ui.layout.value = anim.layout; return; }
+      anim.layout = ui.layout.value === "blackbars" ? "blackbars" : "default";
+      anim.draw(anim.p);
+    });
+  }
 }
 
 function bindControls() {
@@ -1047,6 +1423,7 @@ function setControlsDisabled(disabled) {
     // De Stop-knop van de opnemende grafiek moet juist WEL klikbaar blijven.
     ui.playBtn.disabled = disabled;
     ui.restartBtn.disabled = disabled;
+    if (ui.layout) ui.layout.disabled = disabled;
   }
   if (disabled) {
     for (const anim of Object.values(anims)) {
@@ -1163,7 +1540,7 @@ function finalizeExport(anim) {
   const blob = new Blob(anim.chunks, { type });
   anim.chunks = [];
   const ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
-  const name = anim.fileBase + "." + ext;
+  const name = anim.fileBase + (anim.layout === "blackbars" ? "_blackbars" : "") + "." + ext;
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

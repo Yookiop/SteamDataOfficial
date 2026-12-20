@@ -65329,3 +65329,756 @@
 {"appid": 5566530, "name": "Suzie Can Do It", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T14:39:34"}
 {"appid": 5566540, "name": "Stone Star", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T14:39:41"}
 {"appid": 5566580, "name": "The Lickening", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T14:39:51"}
+{"appid": 446170, "name": "Earthrise | First Impact", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:22:19"}
+{"appid": 995620, "name": "iGP Manager", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:22:25"}
+{"appid": 2287400, "name": "FOB Thunder", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:22:31"}
+{"appid": 3617550, "name": "Ukraine 2014", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:27:37"}
+{"appid": 3943070, "name": "Iron Cats", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:27:43"}
+{"appid": 4189150, "name": "Space Janitor", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:27:50"}
+{"appid": 4725920, "name": "Brew Tycoon", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:27:56"}
+{"appid": 4899760, "name": "Home Protection Services", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:02"}
+{"appid": 5102370, "name": "TOTI - Twilight of the Idols", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:09"}
+{"appid": 5104760, "name": "Too Many Shapes", "release_date": "August 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:15"}
+{"appid": 5169150, "name": "Champions Academy", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:21"}
+{"appid": 5203470, "name": "Grouchy Grannies: Knit Happens", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:27"}
+{"appid": 5210910, "name": "SuperSeller", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:33"}
+{"appid": 5219970, "name": "Dark Doesn't Matter", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:39"}
+{"appid": 5345480, "name": "Sunderstar", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:45"}
+{"appid": 5426090, "name": "MazeMaker", "release_date": "", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:51"}
+{"appid": 5474390, "name": "The Magic Bay", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:28:58"}
+{"appid": 5490480, "name": "Pocket Bits", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:04"}
+{"appid": 5511600, "name": "Bagel Town", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:10"}
+{"appid": 5552370, "name": "Samurai vs Ninja: An Interactive Comic Book", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:16"}
+{"appid": 5553380, "name": "BRAVE CALL", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:22"}
+{"appid": 5554630, "name": "Black Thursday", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:29"}
+{"appid": 5562160, "name": "Cultivation Hunter", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:36"}
+{"appid": 5566610, "name": "FOCOM: Forward Operations Commander", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:29:48"}
+{"appid": 5566680, "name": "Star Hook Protocol", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:10"}
+{"appid": 5566710, "name": "CHERONIA", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:16"}
+{"appid": 5566760, "name": "犬牙 Dogtooth", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:26"}
+{"appid": 5566820, "name": "Apartment Empire", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:40"}
+{"appid": 5566830, "name": "Modular Synth Simulator", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:46"}
+{"appid": 5566860, "name": "Po Una: Idle Tower RPG", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:30:52"}
+{"appid": 5566950, "name": "Coq++", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:02"}
+{"appid": 5567050, "name": "No;Heaven", "release_date": "Q4 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:08"}
+{"appid": 5567110, "name": "They Seemed Normal", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:20"}
+{"appid": 5567120, "name": "The Hearth That Waits", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:26"}
+{"appid": 5567160, "name": "Tumble Isle", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:32"}
+{"appid": 5567230, "name": "BOUSAI", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:42"}
+{"appid": 5567350, "name": "Jigsaw Puzzles Together", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:31:48"}
+{"appid": 5567500, "name": "Cursed Luck", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:02"}
+{"appid": 5567610, "name": "Amigurimi: Tidy Up Together", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:12"}
+{"appid": 5567640, "name": "Sanctuary Castle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:18"}
+{"appid": 5567770, "name": "Wildball League", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:24"}
+{"appid": 5567880, "name": "Pull Over!", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:37"}
+{"appid": 5567930, "name": "Dinover", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:32:43"}
+{"appid": 5567980, "name": "WW2:THE GREAT PATRIOTIC WAR", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:02"}
+{"appid": 5568080, "name": "ORBIS: God Simulator", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:22"}
+{"appid": 5568090, "name": "Banished from the Hero's Party, I Started Farming in Dawnmere", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:28"}
+{"appid": 5568100, "name": "Jigsaw Wonderhall", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:34"}
+{"appid": 5568110, "name": "Peaky Shovels", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:40"}
+{"appid": 5568160, "name": "A:TAC", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:33:50"}
+{"appid": 5568210, "name": "From the Abyss to the Stars: A Deep-Sea Civilization Builder", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:00"}
+{"appid": 5568220, "name": "We Need a Bigger Wall", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:06"}
+{"appid": 5568280, "name": "Never Leave", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:12"}
+{"appid": 5568450, "name": "Bonko", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:32"}
+{"appid": 5568460, "name": "Chicago Chronicles Compilation", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:38"}
+{"appid": 5568510, "name": "Bones at the Gate", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:44"}
+{"appid": 5568530, "name": "Portbound", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:51"}
+{"appid": 5568540, "name": "Rise Little Primitive", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:34:59"}
+{"appid": 5568580, "name": "Kixball", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:35:06"}
+{"appid": 5568700, "name": "Deep Rescue", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:35:30"}
+{"appid": 5568780, "name": "KEEP FROZEN", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:35:45"}
+{"appid": 5568910, "name": "Lost Subject", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:15"}
+{"appid": 5568970, "name": "Quiet Stacks", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:22"}
+{"appid": 5569000, "name": "VORO: Abyssal", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:28"}
+{"appid": 5569070, "name": "Stockory: E-Commerce Simulator", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:40"}
+{"appid": 5569240, "name": "CloverPit VR", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:47"}
+{"appid": 5569360, "name": "Debt of Souls", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:36:59"}
+{"appid": 5569470, "name": "Paranormal Investigators", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:17"}
+{"appid": 5569480, "name": "Wooden Tower", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:23"}
+{"appid": 5569490, "name": "D-JT: Don the Jurassic Tyrant", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:29"}
+{"appid": 5569570, "name": "Three Kingdoms: Command the Warlords", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:35"}
+{"appid": 5569580, "name": "BLAT", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:41"}
+{"appid": 5569600, "name": "Baggage Bedlam", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:51"}
+{"appid": 5569610, "name": "SPACE OVERDRIVE", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:37:57"}
+{"appid": 5569790, "name": "Bricks And Dynamite", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:07"}
+{"appid": 5569800, "name": "Silentes: Cursed Children", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:13"}
+{"appid": 5569810, "name": "Kisaki The Strict President", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:19"}
+{"appid": 5570010, "name": "Amberly Hollow", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:41"}
+{"appid": 5570030, "name": "Fish Gone Wild", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:51"}
+{"appid": 5570090, "name": "Last Crew Out", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:38:57"}
+{"appid": 5570120, "name": "Chibi Desk", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:07"}
+{"appid": 5570130, "name": "Slay The Demon Queen: Super Sexy Supreme!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:13"}
+{"appid": 5570220, "name": "Demuck: Mud Cleanup Simulator", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:19"}
+{"appid": 5570300, "name": "The Final Keep", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:37"}
+{"appid": 5570320, "name": "Magic Castle: Tidy Up The Kingdom", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:44"}
+{"appid": 5570330, "name": "Billion Nails", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:39:49"}
+{"appid": 5570410, "name": "NOSTRA: Crystalbound", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:09"}
+{"appid": 5570480, "name": "The Cosmogenesis Project: Echoes", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:19"}
+{"appid": 5570510, "name": "Proviantmeister 1756", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:25"}
+{"appid": 5570560, "name": "6600：the Wild", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:31"}
+{"appid": 5570630, "name": "TRADOTTA", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:41"}
+{"appid": 5570730, "name": "The Forgotten Workshop", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:40:51"}
+{"appid": 5570880, "name": "What a noise", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:41:03"}
+{"appid": 5571080, "name": "Turbidity", "release_date": "Q4 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:41:17"}
+{"appid": 5571090, "name": "Trouble Tennis", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:41:23"}
+{"appid": 5571210, "name": "Commonfolk", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:41:49"}
+{"appid": 5571240, "name": "Set the Records Straight", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:41:55"}
+{"appid": 5571310, "name": "ULTRA X-TREME HUNTING SIMULATOR 3D", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:42:10"}
+{"appid": 5571320, "name": "半个下雨的午后", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:42:16"}
+{"appid": 5571430, "name": "LAPSUS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:42:40"}
+{"appid": 5571450, "name": "The Botanist and the Translator", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:42:47"}
+{"appid": 5571470, "name": "Blokkan: Secret of the Walking City", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:42:54"}
+{"appid": 5571680, "name": "Ball of Goof", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:10"}
+{"appid": 5571690, "name": "Counter Offer", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:16"}
+{"appid": 5571710, "name": "Magnet Mayhem", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:22"}
+{"appid": 5571760, "name": "RPG-ish ADV A HERO's WAY", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:28"}
+{"appid": 5571830, "name": "Hydroform", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:40"}
+{"appid": 5571850, "name": "Civic Ledger", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:46"}
+{"appid": 5571860, "name": "针隙", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:43:53"}
+{"appid": 5571920, "name": "野祭", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:44:06"}
+{"appid": 5571950, "name": "Shift Horror", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:44:19"}
+{"appid": 5571990, "name": "Not So Crazy Water World", "release_date": "2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:44:25"}
+{"appid": 5572020, "name": "BLOOD KESTREL", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:44:37"}
+{"appid": 5572200, "name": "Ledge Goats", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:44:54"}
+{"appid": 5572320, "name": "Airtime", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:45:04"}
+{"appid": 5572380, "name": "One More Wave: Tower Defense", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:45:20"}
+{"appid": 5572420, "name": "GRENADE SHOT!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:45:26"}
+{"appid": 5572600, "name": "Frog Express", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:04"}
+{"appid": 5572610, "name": "Bed Wars:Smash", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:10"}
+{"appid": 5572640, "name": "Transit Rush", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:16"}
+{"appid": 5572810, "name": "Ossuvar", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:26"}
+{"appid": 5572820, "name": "SUNSOFT is Back! Retro Game Selection 3", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:32"}
+{"appid": 5572850, "name": "Thieves Next Door", "release_date": "Q1 2028", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:39"}
+{"appid": 5572860, "name": "Veins Unbound", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:45"}
+{"appid": 5572940, "name": "DEADAIR", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:46:57"}
+{"appid": 5572980, "name": "PLEASE DONT SEND HEROES ANYMORE!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:03"}
+{"appid": 5573010, "name": "Deathwake", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:09"}
+{"appid": 5573100, "name": "After Party Tidy Up", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:19"}
+{"appid": 5573160, "name": "STICKMAN DESKTOP MALWARS", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:31"}
+{"appid": 5573170, "name": "Look Far", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:37"}
+{"appid": 5573210, "name": "SPELL ERROR", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:49"}
+{"appid": 5573220, "name": "Coven Beloved", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:47:56"}
+{"appid": 5573300, "name": "Made in Dungeon", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:02"}
+{"appid": 5573360, "name": "Stone & Stout", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:08"}
+{"appid": 5573420, "name": "Papadillo Go!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:20"}
+{"appid": 5573480, "name": "DeathStorm", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:32"}
+{"appid": 5573540, "name": "Fondaco – A Venetian Merchant's Tale", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:44"}
+{"appid": 5573680, "name": "Fire at Will", "release_date": "January 2028", "release_date_format": "", "release_checked_at": "2026-12-20T21:48:55"}
+{"appid": 5573770, "name": "Banker: Tidy Up the Bank Vault", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:05"}
+{"appid": 5573790, "name": "StarRanger", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:11"}
+{"appid": 5573820, "name": "PROCEED DIRECT: Air Traffic Control", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:17"}
+{"appid": 5573860, "name": "Rune Storm", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:33"}
+{"appid": 5573870, "name": "Voice Haunt", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:39"}
+{"appid": 5573920, "name": "Witches & Fairy Tails 2", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:52"}
+{"appid": 5573970, "name": "Plap Master", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:49:58"}
+{"appid": 5574100, "name": "Hoop or Die", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:07"}
+{"appid": 5574150, "name": "Full Court Chile", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:17"}
+{"appid": 5574310, "name": "Ubai Hospital", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:27"}
+{"appid": 5574400, "name": "Grief the Server", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:33"}
+{"appid": 5574420, "name": "Battle Winds", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:39"}
+{"appid": 5574440, "name": "Doubt", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:45"}
+{"appid": 5574470, "name": "UnderGaia", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:50:55"}
+{"appid": 5574520, "name": "Sketchy Witness", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:51:07"}
+{"appid": 5574750, "name": "Dopamine Cube", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:51:27"}
+{"appid": 5574770, "name": "Boots Down", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:51:39"}
+{"appid": 5574800, "name": "Curator: Tidy Up the Sleeping Gallery!", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:51:51"}
+{"appid": 5574830, "name": "The Inn Guard", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:01"}
+{"appid": 5574900, "name": "World-Hive: Leukosia", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:08"}
+{"appid": 5574930, "name": "Token Eater", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:14"}
+{"appid": 5574950, "name": "Aether Purge", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:26"}
+{"appid": 5574970, "name": "Keepsies: It's All Mine!", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:32"}
+{"appid": 5575000, "name": "GrandMaster 3000: RTS Chess Incremental", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:38"}
+{"appid": 5575060, "name": "A projection through wires", "release_date": "2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:45"}
+{"appid": 5575120, "name": "Dam Fools", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:51"}
+{"appid": 5575140, "name": "Floppaland", "release_date": "July 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:52:57"}
+{"appid": 5575160, "name": "Voretsk", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:03"}
+{"appid": 5575170, "name": "Tabletop Rogue Playing Game", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:09"}
+{"appid": 5575330, "name": "Hyakki Rush", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:19"}
+{"appid": 5575350, "name": "Galactic Warfront", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:32"}
+{"appid": 5575390, "name": "ROTOЯ", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:38"}
+{"appid": 5575440, "name": "Dont Wake Dad", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:53:48"}
+{"appid": 5575500, "name": "Warship Arsenal", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:00"}
+{"appid": 5575540, "name": "GuildLord: Fantasy Adventure Manager", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:06"}
+{"appid": 5575600, "name": "Green Button Go", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:21"}
+{"appid": 5575630, "name": "Just Like the Photo", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:27"}
+{"appid": 5575720, "name": "拳魂觉醒之格斗天王", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:33"}
+{"appid": 5575760, "name": "Santa's Helpers", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:43"}
+{"appid": 5575770, "name": "Kazu the Cassowary", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:49"}
+{"appid": 5575790, "name": "Calanguero", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:54:55"}
+{"appid": 5575860, "name": "Operation Iron Front", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:05"}
+{"appid": 5575880, "name": "Not The Face!", "release_date": "June 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:11"}
+{"appid": 5575900, "name": "Tempo Derby", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:18"}
+{"appid": 5575970, "name": "Vigilancy", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:28"}
+{"appid": 5575990, "name": "Ants Don't Swim", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:34"}
+{"appid": 5576010, "name": "DeskHaven", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:40"}
+{"appid": 5576130, "name": "Zoodemonium", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:55:55"}
+{"appid": 5576140, "name": "TERMINATED", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:01"}
+{"appid": 5576150, "name": "Trash Juice", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:07"}
+{"appid": 5576170, "name": "Kiel & Kontor – Vom Stamm zum Stapellauf", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:13"}
+{"appid": 5576200, "name": "Into the Darkness", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:20"}
+{"appid": 5576210, "name": "Aliens in the Middle Ages", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:26"}
+{"appid": 5576250, "name": "Tavar", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:39"}
+{"appid": 5576260, "name": "Beakwood", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:45"}
+{"appid": 5576280, "name": "Blobbardment", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:52"}
+{"appid": 5576320, "name": "Corporate Empire", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:56:57"}
+{"appid": 5576330, "name": "Penny Pushers & Co.", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:04"}
+{"appid": 5576400, "name": "Desktop Dungeon Village", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:16"}
+{"appid": 5576420, "name": "FIXERPROTOCOL", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:22"}
+{"appid": 5576430, "name": "Token Miner", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:28"}
+{"appid": 5576450, "name": "A Hundred Haunts", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:34"}
+{"appid": 5576520, "name": "Pocket Post.", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:50"}
+{"appid": 5576540, "name": "Ant Tidy Up", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:57:57"}
+{"appid": 5576560, "name": "Jarlfall: Strandhögg", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:03"}
+{"appid": 5576570, "name": "Pixel Buster", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:09"}
+{"appid": 5576580, "name": "Cityterium", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:16"}
+{"appid": 5576610, "name": "Protect the People", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:22"}
+{"appid": 5576620, "name": "Prismatia", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:28"}
+{"appid": 5576790, "name": "Poli City", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:44"}
+{"appid": 5576850, "name": "DreamSketchbook: Paradisseelethief", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:58:56"}
+{"appid": 5576880, "name": "TOTALLY NOT A VIRUS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:59:02"}
+{"appid": 5576890, "name": "Nordstreife", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:59:08"}
+{"appid": 5576980, "name": "Stormvale Survivors", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:59:18"}
+{"appid": 5577050, "name": "Not Your Keys", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T21:59:32"}
+{"appid": 5577060, "name": "Inu Bowl", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T21:59:39"}
+{"appid": 5577130, "name": "SALUS Protocol", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:00:05"}
+{"appid": 5577190, "name": "Grid Delver", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:00:21"}
+{"appid": 5577300, "name": "Hold the Night: Roguelite Maze Tower Defense", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:00:42"}
+{"appid": 5577400, "name": "MineralMarket", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:01:02"}
+{"appid": 5577420, "name": "Hidden Layer", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:01:08"}
+{"appid": 5577490, "name": "Glas: The Lost Bell-Ringer", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:01:25"}
+{"appid": 5577630, "name": "ルルイエの子守唄", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:01:48"}
+{"appid": 5577690, "name": "Holloway Farm", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:01:58"}
+{"appid": 5577720, "name": "THE GIRL FROM GUNMA 2 群馬県から来た少女２", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:02:10"}
+{"appid": 5577960, "name": "Warband Incremental", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:02:40"}
+{"appid": 5577980, "name": "Xianslayer", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:02:50"}
+{"appid": 5577990, "name": "HEXBANE: The Last Delivery", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:02:57"}
+{"appid": 5578010, "name": "Cluck: Beyond the Wire", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:03"}
+{"appid": 5578020, "name": "Internet Cafe Simulator 3", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:09"}
+{"appid": 5578120, "name": "Saw Down", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:25"}
+{"appid": 5578150, "name": "Come Pick Me Up", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:31"}
+{"appid": 5578190, "name": "Fortress of the Fallen II", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:37"}
+{"appid": 5578200, "name": "The Lost Heir", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:43"}
+{"appid": 5578210, "name": "Slotspire", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:03:50"}
+{"appid": 5578260, "name": "Chatter Cove", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:06"}
+{"appid": 5578270, "name": "Merit Idle: Three Kingdoms", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:12"}
+{"appid": 5578360, "name": "三国：群英演义", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:18"}
+{"appid": 5578380, "name": "Last Spacewalker", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:24"}
+{"appid": 5578410, "name": "Mop & Plot", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:30"}
+{"appid": 5578440, "name": "Pulpshot", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:04:44"}
+{"appid": 5578530, "name": "Bare Metal Billionaire", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:02"}
+{"appid": 5578570, "name": "Not In My Background!", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:08"}
+{"appid": 5578580, "name": "Handgemenge", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:14"}
+{"appid": 5578600, "name": "Scrapbash Royale", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:20"}
+{"appid": 5578630, "name": "Potpourri", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:26"}
+{"appid": 5578760, "name": "Laika Frontier", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:05:48"}
+{"appid": 5578790, "name": "ASTRAYA: The Awakening", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:02"}
+{"appid": 5578820, "name": "Corrupted Seal", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:08"}
+{"appid": 5578830, "name": "The Last Coin", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:14"}
+{"appid": 5578920, "name": "DropVector", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:25"}
+{"appid": 5578970, "name": "The Salt Mine 3", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:31"}
+{"appid": 5578990, "name": "归舟", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:37"}
+{"appid": 5579030, "name": "CACTUS BLOOM: An Incremental Clicker", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:49"}
+{"appid": 5579040, "name": "Allborn", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:06:55"}
+{"appid": 5579080, "name": "Spiral Frontier", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:09"}
+{"appid": 5579120, "name": "Tower Defense Arsenal", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:16"}
+{"appid": 5579160, "name": "Known Variables", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:25"}
+{"appid": 5579180, "name": "Kesselgrid", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:35"}
+{"appid": 5579210, "name": "Akari: The Lantern Teahouse", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:41"}
+{"appid": 5579240, "name": "IRON SIROCCO", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:47"}
+{"appid": 5579290, "name": "Broom - The Card Game", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:07:58"}
+{"appid": 5579300, "name": "Feed The Loop", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:04"}
+{"appid": 5579410, "name": "Southbound Overkill", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:21"}
+{"appid": 5579420, "name": "Crown & Courtiers", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:27"}
+{"appid": 5579440, "name": "Project Theotokos", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:33"}
+{"appid": 5579480, "name": "Super Slidey Penguins", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:43"}
+{"appid": 5579530, "name": "Dragonwing-Rampage", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:08:53"}
+{"appid": 5579630, "name": "Throwaways: Turncoat Tactics", "release_date": "Q1 2028", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:11"}
+{"appid": 5579700, "name": "Adventure Paintball", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:18"}
+{"appid": 5579720, "name": "Pillars Party", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:24"}
+{"appid": 5579760, "name": "SCP : Site Zero", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:34"}
+{"appid": 5579920, "name": "White Lotus: Vows Beneath Heaven", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:47"}
+{"appid": 5579970, "name": "Sprinkle Gnomes", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:09:54"}
+{"appid": 5580020, "name": "Prize Inside", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:00"}
+{"appid": 5580030, "name": "Secret of Nox", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:06"}
+{"appid": 5580040, "name": "ClaimSpace", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:12"}
+{"appid": 5580120, "name": "Don't Spill it!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:28"}
+{"appid": 5580130, "name": "Loot & Liability", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:34"}
+{"appid": 5580150, "name": "Next Door Troubles", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:46"}
+{"appid": 5580180, "name": "SERPENTER", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:52"}
+{"appid": 5580200, "name": "Too Many Orcs!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:10:59"}
+{"appid": 5580230, "name": "Reactor Incremental", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:11:05"}
+{"appid": 5580260, "name": "SCP : Containment Architect", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:11:11"}
+{"appid": 5580310, "name": "Tonald Dump: Make News Fake Again", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:11:17"}
+{"appid": 5580330, "name": "Demon Lord's Castle: Defense in Progress!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:11:23"}
+{"appid": 5580370, "name": "Package Protocol", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:11:36"}
+{"appid": 5580540, "name": "TAG: Trials and Glory", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:08"}
+{"appid": 5580610, "name": "Windfire", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:14"}
+{"appid": 5580660, "name": "DELTA // SURGE", "release_date": "August 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:20"}
+{"appid": 5580670, "name": "Last Pine of Defense", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:26"}
+{"appid": 5580700, "name": "I Missed the Apocalypse 2", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:32"}
+{"appid": 5580740, "name": "镜渊 Mirror Abyss", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:38"}
+{"appid": 5580780, "name": "Zhiguai Net Cafe", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:44"}
+{"appid": 5580790, "name": "Hordestead", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:12:50"}
+{"appid": 5580860, "name": "Mars Divided", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:01"}
+{"appid": 5580890, "name": "Lamplight Bay", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:07"}
+{"appid": 5580910, "name": "Spellthief: The Borrowed Galaxy", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:13"}
+{"appid": 5580920, "name": "After Heaven", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:20"}
+{"appid": 5581000, "name": "HOTDAM", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:32"}
+{"appid": 5581170, "name": "Heartwood TD", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:13:54"}
+{"appid": 5581240, "name": "Soul Gear", "release_date": "Q4 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:00"}
+{"appid": 5581250, "name": "Full Bleed", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:07"}
+{"appid": 5581340, "name": "Moenie Kyk Nie", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:17"}
+{"appid": 5581390, "name": "Beyond The Vector", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:27"}
+{"appid": 5581410, "name": "Sentient Core: Continuance", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:33"}
+{"appid": 5581570, "name": "Bead It", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:51"}
+{"appid": 5581590, "name": "ZOMGUN!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:14:57"}
+{"appid": 5581620, "name": "Idleplace", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:03"}
+{"appid": 5581640, "name": "Until You’re Better", "release_date": "Q4 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:09"}
+{"appid": 5581650, "name": "삼국 객잔", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:15"}
+{"appid": 5581670, "name": "Moorhouse", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:21"}
+{"appid": 5581770, "name": "Kid on Couch Quest", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:38"}
+{"appid": 5581840, "name": "Pocket Sorceress", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:15:48"}
+{"appid": 5581900, "name": "Voidmates", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:02"}
+{"appid": 5581980, "name": "CUCA", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:08"}
+{"appid": 5581990, "name": "EON: Connect", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:14"}
+{"appid": 5582090, "name": "Rotor City", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:35"}
+{"appid": 5582160, "name": "Snow Day", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:44"}
+{"appid": 5582230, "name": "On The Come Up", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:16:58"}
+{"appid": 5582280, "name": "RHAPSODY: THREE KINGDOMS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:17:08"}
+{"appid": 5582350, "name": "ALDERIC", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:17:14"}
+{"appid": 5582360, "name": "AstroTec", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:17:20"}
+{"appid": 5582430, "name": "Death Draft", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:17:44"}
+{"appid": 5582460, "name": "The Water Listens", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:17:50"}
+{"appid": 5582500, "name": "Toy or Not ?", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:05"}
+{"appid": 5582510, "name": "Harmonious Chaos", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:11"}
+{"appid": 5582570, "name": "Futa Isekai Breeder Quest!", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:21"}
+{"appid": 5582590, "name": "Sea Level: BIRD RAGE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:27"}
+{"appid": 5582640, "name": "POP! A Million Bubbles", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:39"}
+{"appid": 5582740, "name": "Secret Shelter", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:18:50"}
+{"appid": 5582800, "name": "Definitely Express", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:07"}
+{"appid": 5582820, "name": "ROOMCORE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:13"}
+{"appid": 5582860, "name": "Titan Slasher", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:20"}
+{"appid": 5582920, "name": "Star Pioneer", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:35"}
+{"appid": 5582930, "name": "Stonks Beasts", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:41"}
+{"appid": 5582960, "name": "Sacrisigil", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:47"}
+{"appid": 5582990, "name": "王国准则 Chess:Kingdom Rule", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:19:53"}
+{"appid": 5583070, "name": "KOROBEAT", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:06"}
+{"appid": 5583080, "name": "NEW COLD WAR", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:12"}
+{"appid": 5583110, "name": "GRANNY - Last Extraction", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:18"}
+{"appid": 5583130, "name": "Blockmancer", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:24"}
+{"appid": 5583170, "name": "Slider Quest", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:33"}
+{"appid": 5583190, "name": "Alchemic Days: Explore, Craft, and the Contes", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:39"}
+{"appid": 5583210, "name": "Tankhounds", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:20:45"}
+{"appid": 5583390, "name": "THOU SHALT NOT PASS", "release_date": "June 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:10"}
+{"appid": 5583450, "name": "深渊战场 Abyss Battleeield", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:20"}
+{"appid": 5583510, "name": "Ore A Billion", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:26"}
+{"appid": 5583560, "name": "Stone Gambling Simulator", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:32"}
+{"appid": 5583580, "name": "Drug Factory Simulator", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:38"}
+{"appid": 5583640, "name": "Tysiąc3D", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:21:48"}
+{"appid": 5583710, "name": "Zombie Hunting Druid", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:06"}
+{"appid": 5583750, "name": "Tavern of Tells", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:12"}
+{"appid": 5583880, "name": "Cartastrophe", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:22"}
+{"appid": 5583960, "name": "DESKTOP MAGE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:28"}
+{"appid": 5584020, "name": "PAEBACTORY", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:38"}
+{"appid": 5584070, "name": "Little Heroes - The Card Game", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:22:50"}
+{"appid": 5584150, "name": "Last Ferry", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:05"}
+{"appid": 5584200, "name": "BotForge", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:15"}
+{"appid": 5584210, "name": "Tiny Hats", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:21"}
+{"appid": 5584240, "name": "Nell and the Sleeping Forest", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:27"}
+{"appid": 5584260, "name": "The Last Sentinel", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:33"}
+{"appid": 5584310, "name": "Resident Fleet", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:43"}
+{"appid": 5584370, "name": "Femboy Dive", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:23:55"}
+{"appid": 5584390, "name": "Of Bells and Hills", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:01"}
+{"appid": 5584420, "name": "Neon Quarry", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:07"}
+{"appid": 5584500, "name": "Medieval Waves", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:13"}
+{"appid": 5584530, "name": "The Loot Institute", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:23"}
+{"appid": 5584560, "name": "Lahmacun Master: Turkish Cooking Game", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:29"}
+{"appid": 5584580, "name": "Dreadspire", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:35"}
+{"appid": 5584590, "name": "Ueru", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:41"}
+{"appid": 5584620, "name": "One Man’s Trash", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:24:47"}
+{"appid": 5584710, "name": "EYE SPY", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:25:01"}
+{"appid": 5584730, "name": "The Seventh Frame", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:25:07"}
+{"appid": 5584780, "name": "NECROTORQUE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:25:13"}
+{"appid": 5584790, "name": "Cultivation: Sect Chronicle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:25:19"}
+{"appid": 5584800, "name": "Grimhull", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:25:25"}
+{"appid": 5584970, "name": "Don't Sell the Cat", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:00"}
+{"appid": 5584980, "name": "Trivia Arena: The Grand Stage", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:06"}
+{"appid": 5585090, "name": "Mine a Little", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:22"}
+{"appid": 5585200, "name": "Twenty Till Him", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:32"}
+{"appid": 5585220, "name": "Venturehearts", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:38"}
+{"appid": 5585270, "name": "One Billion Burgers Please", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:44"}
+{"appid": 5585290, "name": "Zero Defects TD", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:50"}
+{"appid": 5585310, "name": "MAGOS", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:26:56"}
+{"appid": 5585340, "name": "Missaid", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:02"}
+{"appid": 5585350, "name": "Attack The Siegfried", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:09"}
+{"appid": 5585440, "name": "Glibber Cup", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:19"}
+{"appid": 5585520, "name": "Bots Reforged", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:29"}
+{"appid": 5585540, "name": "Marchspire", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:35"}
+{"appid": 5585550, "name": "Horsebound", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:41"}
+{"appid": 5585570, "name": "Clackwork", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:47"}
+{"appid": 5585600, "name": "Lux Signum", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:27:55"}
+{"appid": 5585670, "name": "Card And Desk", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:28:05"}
+{"appid": 5585750, "name": "星途之外Star Beyond", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:28:15"}
+{"appid": 5585770, "name": "Motkin", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:28:27"}
+{"appid": 5585870, "name": "Clay Knight", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:28:45"}
+{"appid": 5585970, "name": "seej - Angry Balls Roguelike", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:28:58"}
+{"appid": 5585990, "name": "Car Wash Crew", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:08"}
+{"appid": 5586000, "name": "GrindLife", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:14"}
+{"appid": 5586070, "name": "FYOF: I Swear I Didn't Download That", "release_date": "June 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:21"}
+{"appid": 5586110, "name": "La Esperanza", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:31"}
+{"appid": 5586140, "name": "Chess Is a Lie", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:41"}
+{"appid": 5586170, "name": "Ashenreach", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:29:48"}
+{"appid": 5586210, "name": "Midnight Debt", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:30:02"}
+{"appid": 5586220, "name": "Don't Clean in the Dark", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:30:08"}
+{"appid": 5586350, "name": "Angling Online", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:30:18"}
+{"appid": 5586420, "name": "POKUS", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:30:34"}
+{"appid": 5586580, "name": "No Bad Answers", "release_date": "June 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:30:53"}
+{"appid": 5586660, "name": "Selling Stars: An Idle Space Game", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:00"}
+{"appid": 5586910, "name": "SpellScape", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:26"}
+{"appid": 5586920, "name": "TFG - Figurine Gang Wars", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:32"}
+{"appid": 5586960, "name": "Super Empire", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:42"}
+{"appid": 5586990, "name": "Boo! Boo! Train!", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:48"}
+{"appid": 5587070, "name": "Kingdom Resort", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:31:57"}
+{"appid": 5587180, "name": "Loop Samurai", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:32:03"}
+{"appid": 5587330, "name": "The Backwave", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:32:17"}
+{"appid": 5587470, "name": "Lumerre", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:32:27"}
+{"appid": 5587660, "name": "Cinema Together", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:32:57"}
+{"appid": 5587690, "name": "Chainsaw Lumber Jackpot", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:10"}
+{"appid": 5587810, "name": "FULLTIME", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:21"}
+{"appid": 5587840, "name": "BRAZUELA", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:27"}
+{"appid": 5587860, "name": "Mechanomaly", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:37"}
+{"appid": 5587900, "name": "SEMAPHORE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:47"}
+{"appid": 5587950, "name": "The Reach: Unknown", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:53"}
+{"appid": 5587970, "name": "Grind to the Max", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:33:59"}
+{"appid": 5588040, "name": "Totally Normal Pharmacy Simulator", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:34:15"}
+{"appid": 5588060, "name": "Who's at the Door 2: The Dollhouse", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:34:22"}
+{"appid": 5588110, "name": "RUGGED", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:34:28"}
+{"appid": 5588180, "name": "Argentum Online II", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:34:37"}
+{"appid": 5588240, "name": "Dear Astronauts", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:34:48"}
+{"appid": 5588310, "name": "Matter of State", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:04"}
+{"appid": 5588330, "name": "纸牌矿工", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:10"}
+{"appid": 5588440, "name": "Casus Foederis: 1815", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:16"}
+{"appid": 5588450, "name": "Bloomless", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:22"}
+{"appid": 5588470, "name": "FateSpin", "release_date": "Q4 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:28"}
+{"appid": 5588480, "name": "bakkai mahjong", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:34"}
+{"appid": 5588530, "name": "Trust Nothing", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:40"}
+{"appid": 5588590, "name": "Revive The Beast", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:35:50"}
+{"appid": 5588630, "name": "The Iliad - Wrath of Achilles", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:02"}
+{"appid": 5588670, "name": "Devour All: From Grub to Sky Dragon", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:15"}
+{"appid": 5588690, "name": "Combola", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:25"}
+{"appid": 5588710, "name": "道友请入幡", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:31"}
+{"appid": 5588850, "name": "Thousand Bones", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:42"}
+{"appid": 5589040, "name": "Alura Quest", "release_date": "Q4 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:36:48"}
+{"appid": 5589250, "name": "BookBuster", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:37:08"}
+{"appid": 5589350, "name": "Office Job", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:37:18"}
+{"appid": 5589380, "name": "Barn to Orbit", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:37:24"}
+{"appid": 5589430, "name": "Where Flowers Bloom", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:37:30"}
+{"appid": 5589480, "name": "Here, Kitty", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:37:40"}
+{"appid": 5589700, "name": "Bordertide", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:38:17"}
+{"appid": 5589720, "name": "Bone Jours Tale", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:38:27"}
+{"appid": 5589840, "name": "Nick of Time: A Very Forgetful Christmas", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:38:51"}
+{"appid": 5589870, "name": "I Want Coffee", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:38:57"}
+{"appid": 5589920, "name": "SAIJAN: Dice Mahjong", "release_date": "August 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:39:03"}
+{"appid": 5589930, "name": "Sasurai Shoujo wa Kaze no Fukumama", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:39:09"}
+{"appid": 5590100, "name": "Ascendants of Midian", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:39:27"}
+{"appid": 5590120, "name": "Card Thunder", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:39:33"}
+{"appid": 5590170, "name": "Eviction Notice", "release_date": "Q4 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:39:39"}
+{"appid": 5590300, "name": "Unfabled", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:01"}
+{"appid": 5590340, "name": "Project Codeword", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:07"}
+{"appid": 5590550, "name": "Space Holic", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:20"}
+{"appid": 5590570, "name": "12 Zodiac", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:26"}
+{"appid": 5590580, "name": "Touchline Soccer 95", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:32"}
+{"appid": 5590660, "name": "GRIM COMPANY", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:40:48"}
+{"appid": 5590830, "name": "Pictective 3", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:41:02"}
+{"appid": 5591250, "name": "Fogline", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:42:03"}
+{"appid": 5591260, "name": "Dogwash", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:42:09"}
+{"appid": 5591310, "name": "かみひより ～弓張り編～", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:42:31"}
+{"appid": 5591350, "name": "MAYAN: Sacred Maze", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:42:41"}
+{"appid": 5591380, "name": "Semi-Realistic Dating Game", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:42:47"}
+{"appid": 5591450, "name": "Gravewell", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:05"}
+{"appid": 5591550, "name": "Hostile Takeoff", "release_date": "June 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:15"}
+{"appid": 5591590, "name": "Cropworks", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:25"}
+{"appid": 5591600, "name": "Ash Company", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:31"}
+{"appid": 5591620, "name": "The Death Contract", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:37"}
+{"appid": 5591630, "name": "Kill Fee", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:43"}
+{"appid": 5591720, "name": "Pirate Island: Tidy Up the Treasury!", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:43:57"}
+{"appid": 5591770, "name": "Fish Bumps", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:44:04"}
+{"appid": 5591780, "name": "CHAIN OF PULSES", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:44:10"}
+{"appid": 5591810, "name": "Blackthorn: The Unquiet", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:44:22"}
+{"appid": 5591880, "name": "Rogue AI Ate My Love Life", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:44:50"}
+{"appid": 5591890, "name": "Kumpy & Waffle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:44:56"}
+{"appid": 5591980, "name": "Apex Rivals", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:02"}
+{"appid": 5591990, "name": "Elytra Drift", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:08"}
+{"appid": 5592080, "name": "Bricked", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:21"}
+{"appid": 5592160, "name": "Murim Inn Simulator", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:27"}
+{"appid": 5592530, "name": "Dead Position", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:43"}
+{"appid": 5592570, "name": "A Skeleton Game", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:49"}
+{"appid": 5592590, "name": "Noir City Vengeance", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:45:55"}
+{"appid": 5592720, "name": "Tilted Slammers", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:15"}
+{"appid": 5592900, "name": "Taskbarmancer", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:31"}
+{"appid": 5592920, "name": "Last Embers : Fire Hero", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:37"}
+{"appid": 5592950, "name": "Crystalreach", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:43"}
+{"appid": 5592980, "name": "Bermuda Trial", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:50"}
+{"appid": 5593070, "name": "One More Shift", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:46:56"}
+{"appid": 5593090, "name": "Tessera", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:02"}
+{"appid": 5593110, "name": "Light as Wind ~To the Far Side of Deep Blue Sky", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:08"}
+{"appid": 5593160, "name": "Rails of Fortune", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:15"}
+{"appid": 5593170, "name": "Absolution: Hope Falls", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:21"}
+{"appid": 5593220, "name": "Purr Purr Corner", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:27"}
+{"appid": 5593250, "name": "FLICK: The Tangle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:33"}
+{"appid": 5593360, "name": "Sandgrave", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:47:45"}
+{"appid": 5593620, "name": "MWL Clash", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:02"}
+{"appid": 5593630, "name": "Defiant against Seoul", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:08"}
+{"appid": 5593660, "name": "Dean Archer Stories: Escape the Rusty Bell", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:14"}
+{"appid": 5593730, "name": "Outgrow: Last Tree Standing", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:26"}
+{"appid": 5593770, "name": "NekoPonPon", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:32"}
+{"appid": 5593920, "name": "Hordebound", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:46"}
+{"appid": 5593990, "name": "Hajwala", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:48:58"}
+{"appid": 5594010, "name": "RjxRj: Rua contra Rua", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:10"}
+{"appid": 5594020, "name": "Wuxing: Elemental Chain", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:17"}
+{"appid": 5594050, "name": "Voidstar Tactics: Academy at War", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:26"}
+{"appid": 5594100, "name": "Kaldenor", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:33"}
+{"appid": 5594190, "name": "One Last Spin", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:45"}
+{"appid": 5594200, "name": "Corebreaker: The Sphere", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:51"}
+{"appid": 5594230, "name": "80亿个愿望", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:49:57"}
+{"appid": 5594360, "name": "Barely a Village", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:09"}
+{"appid": 5594410, "name": "PANE OS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:15"}
+{"appid": 5594460, "name": "Summon Elementals 2", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:25"}
+{"appid": 5594480, "name": "Darkest Discoveries", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:31"}
+{"appid": 5594490, "name": "Operation Day Off", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:38"}
+{"appid": 5594510, "name": "ANGELWIRED: 2099", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:44"}
+{"appid": 5594520, "name": "Femboy Honkers", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:50"}
+{"appid": 5594540, "name": "CyberFuta//Paradox", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:50:56"}
+{"appid": 5594630, "name": "PixelOffice", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:16"}
+{"appid": 5594640, "name": "Hellscapers", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:22"}
+{"appid": 5594680, "name": "From One Qi Comes All Creation", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:28"}
+{"appid": 5594830, "name": "Domino Land: Stack & Topple", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:39"}
+{"appid": 5594840, "name": "Erigone", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:45"}
+{"appid": 5594850, "name": "Night Shift: Grandma's Rules", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:51"}
+{"appid": 5594860, "name": "Insertion Burn", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:51:57"}
+{"appid": 5594890, "name": "Hospital of Animals", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:03"}
+{"appid": 5594900, "name": "MORVEN", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:09"}
+{"appid": 5594910, "name": "Kittysaurus", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:15"}
+{"appid": 5594950, "name": "Viktorovna", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:28"}
+{"appid": 5595080, "name": "QA · Soulbloom Beyond", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:45"}
+{"appid": 5595110, "name": "Little Shit Farm", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:52:56"}
+{"appid": 5595130, "name": "Up the Creek!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:06"}
+{"appid": 5595150, "name": "Pitch Manager", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:12"}
+{"appid": 5595160, "name": "You Missed Something", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:18"}
+{"appid": 5595180, "name": "Fluffy's Nook", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:28"}
+{"appid": 5595190, "name": "Driftlode", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:34"}
+{"appid": 5595210, "name": "One More Floor!", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:46"}
+{"appid": 5595220, "name": "Taixuan Sect", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:52"}
+{"appid": 5595260, "name": "Amalga", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:53:59"}
+{"appid": 5595270, "name": "Run away from BLEB", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:05"}
+{"appid": 5595280, "name": "One More Ore: A Mining Roguelike", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:11"}
+{"appid": 5595290, "name": "Cargo Madness", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:17"}
+{"appid": 5595350, "name": "Ah Sheep, Here We Go Again", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:23"}
+{"appid": 5595460, "name": "Tidal Tales", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:33"}
+{"appid": 5595470, "name": "Whale Community", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:39"}
+{"appid": 5595510, "name": "Wisp of Mischief", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:51"}
+{"appid": 5595530, "name": "You Can’t Clock Out", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:54:57"}
+{"appid": 5595730, "name": "Diaper Squad", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:25"}
+{"appid": 5595840, "name": "Witches Circle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:31"}
+{"appid": 5595860, "name": "DEFCON 89", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:37"}
+{"appid": 5595970, "name": "HouseJack", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:47"}
+{"appid": 5595980, "name": "Gardie", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:53"}
+{"appid": 5596070, "name": "One More Jackpot!", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:55:59"}
+{"appid": 5596090, "name": "Geneva Vice", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:06"}
+{"appid": 5596110, "name": "One Falls, All Rise", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:12"}
+{"appid": 5596120, "name": "Hanamizu Onsen Academy - Couple Smashing", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:18"}
+{"appid": 5596140, "name": "Olympus Suspects", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:24"}
+{"appid": 5596200, "name": "Tea Basement", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:30"}
+{"appid": 5596250, "name": "AAIC：Another Art in the Cloud", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:40"}
+{"appid": 5596270, "name": "House Rules: The Neighbor's Daughter", "release_date": "2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:56:46"}
+{"appid": 5596420, "name": "Hunt the Hunter", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:06"}
+{"appid": 5596440, "name": "JETLINE", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:13"}
+{"appid": 5596470, "name": "Out Of Steam", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:23"}
+{"appid": 5596600, "name": "Escape From Nightmare Evil Hills", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:29"}
+{"appid": 5596650, "name": "Jade Maiden:Tainted Blossom", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:39"}
+{"appid": 5596680, "name": "By the Power of Glyphs", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:45"}
+{"appid": 5596700, "name": "Anomaly Courier", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:51"}
+{"appid": 5596720, "name": "Iterum: Incremental Boss Rush", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:57:57"}
+{"appid": 5596800, "name": "It's Not Funny", "release_date": "Q4 2026", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:09"}
+{"appid": 5596950, "name": "Bomzh Simulator: Moscow 1999", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:19"}
+{"appid": 5597000, "name": "My Dragon Shop", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:25"}
+{"appid": 5597010, "name": "Wool Shop", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:31"}
+{"appid": 5597090, "name": "RADYA", "release_date": "2028", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:37"}
+{"appid": 5597210, "name": "World Nexuses 2: Racing Through Space", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:58:53"}
+{"appid": 5597270, "name": "Night Chain", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:07"}
+{"appid": 5597370, "name": "Bluff & Barrel", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:13"}
+{"appid": 5597420, "name": "HADAL: Into the Mariana Trench", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:19"}
+{"appid": 5597440, "name": "One Million Nuts", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:25"}
+{"appid": 5597480, "name": "Physics with Friends", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:35"}
+{"appid": 5597510, "name": "CUBURB", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:41"}
+{"appid": 5597550, "name": "Wilderload", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:47"}
+{"appid": 5597630, "name": "Vector Rush", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T22:59:59"}
+{"appid": 5597670, "name": "Feudal Fall", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:00:11"}
+{"appid": 5597690, "name": "Arcane Reckoning", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:00:17"}
+{"appid": 5597740, "name": "Troubles : Divergences", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:00:23"}
+{"appid": 5597890, "name": "Cup Wars", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:00:46"}
+{"appid": 5598070, "name": "Keep Working!", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:00:56"}
+{"appid": 5598080, "name": "Aether Syndicate: Kingpin's Gambit", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:02"}
+{"appid": 5598140, "name": "Korsai", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:08"}
+{"appid": 5598200, "name": "Claw Machine Nights", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:18"}
+{"appid": 5598250, "name": "Midnight Kino", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:24"}
+{"appid": 5598300, "name": "Deck the Nine", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:30"}
+{"appid": 5598430, "name": "Paint The Wall", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:40"}
+{"appid": 5598490, "name": "Xquantity", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:01:46"}
+{"appid": 5598540, "name": "Campaign Season", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:02:03"}
+{"appid": 5598570, "name": "Return To Magonia", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:02:09"}
+{"appid": 5598590, "name": "Huddlelight", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:02:18"}
+{"appid": 5598640, "name": "Neon Turf: Cyberpunk Auto-Battler", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:02:33"}
+{"appid": 5598650, "name": "RUNO 51: A Cyberpunk Kalevala", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:02:39"}
+{"appid": 5598730, "name": "Y2K ROBOTS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:01"}
+{"appid": 5598740, "name": "Blind Dial", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:07"}
+{"appid": 5598870, "name": "Taxi Company Tycoon", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:12"}
+{"appid": 5598880, "name": "Primacy", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:19"}
+{"appid": 5598990, "name": "Gravity Post", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:25"}
+{"appid": 5599000, "name": "StickStinction", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:31"}
+{"appid": 5599020, "name": "FABRICATOR: Steel & Sparks", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:37"}
+{"appid": 5599040, "name": "NERVUS", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:43"}
+{"appid": 5599050, "name": "Kicked Out", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:49"}
+{"appid": 5599060, "name": "心屿 heartisle", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:03:55"}
+{"appid": 5599140, "name": "Stellar Swing 2", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:01"}
+{"appid": 5599240, "name": "Cinder Rift", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:07"}
+{"appid": 5599310, "name": "World Boxing Manager 2", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:13"}
+{"appid": 5599330, "name": "Solar Defense Agency", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:25"}
+{"appid": 5599340, "name": "PlayFactory", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:32"}
+{"appid": 5599400, "name": "Burgle Bog Town", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:44"}
+{"appid": 5599440, "name": "F-Rank Woodcutter: Truck-kun Sent Me to Another World, and I Got the Worst Class", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:50"}
+{"appid": 5599550, "name": "DEADLINK DIVER", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:04:59"}
+{"appid": 5599570, "name": "Mokitale", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:05"}
+{"appid": 5599650, "name": "Trash Nights", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:23"}
+{"appid": 5599660, "name": "Finheritance", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:29"}
+{"appid": 5599680, "name": "Brick Fighter", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:35"}
+{"appid": 5599710, "name": "Contender 84", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:41"}
+{"appid": 5599780, "name": "Press Start - Game Store Simulator", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:05:53"}
+{"appid": 5599970, "name": "Sire, We Must Redraw!", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:07"}
+{"appid": 5600000, "name": "Idle Locker", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:13"}
+{"appid": 5600160, "name": "EXORCIST MANAGER", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:29"}
+{"appid": 5600260, "name": "FootSim", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:41"}
+{"appid": 5600270, "name": "お珍ぽランド", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:47"}
+{"appid": 5600280, "name": "Bro-forge", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:06:53"}
+{"appid": 5600330, "name": "Doppel Echo", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:05"}
+{"appid": 5600380, "name": "Shopportunity - Supermarket Tycoon", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:11"}
+{"appid": 5600460, "name": "Dirt Works", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:21"}
+{"appid": 5601200, "name": "Sector 9: Quarantine", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:27"}
+{"appid": 5601220, "name": "A Sheet-ton of Bingo", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:33"}
+{"appid": 5601340, "name": "恩波聆曲 Feelings of enbo melodies", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:07:43"}
+{"appid": 5601500, "name": "Order・Order", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:05"}
+{"appid": 5601520, "name": "ReːVolition", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:15"}
+{"appid": 5601540, "name": "Muka", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:25"}
+{"appid": 5601590, "name": "Aldorian Saga:Farming Hero", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:37"}
+{"appid": 5601600, "name": "VibeDev Simulator", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:43"}
+{"appid": 5601630, "name": "Absent Floor", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:50"}
+{"appid": 5601640, "name": "MUKUROKAJI: The Corpse Smith", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:08:56"}
+{"appid": 5601720, "name": "Apocafé", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:09:17"}
+{"appid": 5601740, "name": "Strange Catch", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:09:23"}
+{"appid": 5601810, "name": "Windwhisper Saga", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:09:39"}
+{"appid": 5601830, "name": "GOD GUILT: Stealth Ninja Action", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:09:49"}
+{"appid": 5601960, "name": "All Ducks Must Go", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:09:55"}
+{"appid": 5601980, "name": "Simula GP", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:01"}
+{"appid": 5601990, "name": "RE: Rags to Royalties", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:07"}
+{"appid": 5602110, "name": "时间档案馆 Temporal Archive", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:13"}
+{"appid": 5602150, "name": "Swipe to Heaven", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:19"}
+{"appid": 5602200, "name": "No Train to Tomorrow", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:25"}
+{"appid": 5602290, "name": "Dieselheart", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:39"}
+{"appid": 5602370, "name": "Vertex Corp — The Last Job", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:48"}
+{"appid": 5602400, "name": "Your Lovely Legs", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:10:54"}
+{"appid": 5602420, "name": "Break Even", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:00"}
+{"appid": 5602440, "name": "Clickbound", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:06"}
+{"appid": 5602450, "name": "Secant", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:12"}
+{"appid": 5602500, "name": "Striding Machines", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:18"}
+{"appid": 5602660, "name": "Tinyfab", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:40"}
+{"appid": 5602700, "name": "Towfarer", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:46"}
+{"appid": 5602710, "name": "HEXponential: Engine Auto Battler", "release_date": "Q1 2028", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:52"}
+{"appid": 5602730, "name": "Grain Cleanup Co.", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:11:58"}
+{"appid": 5603010, "name": "Plasmarift", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:12:20"}
+{"appid": 5603030, "name": "Hapaxes", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:12:32"}
+{"appid": 5603040, "name": "Tick or Kick!", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:12:38"}
+{"appid": 5603070, "name": "GIGALANCE", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:12:44"}
+{"appid": 5603150, "name": "Backrooms: Classified Files", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:13:01"}
+{"appid": 5603180, "name": "The Other Ear of Sock", "release_date": "November 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:13:07"}
+{"appid": 5603580, "name": "Landlord Empire", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:13:36"}
+{"appid": 5603670, "name": "Imprint", "release_date": "February 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:13:54"}
+{"appid": 5603760, "name": "The Last Engineer on Earth", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:14:10"}
+{"appid": 5603790, "name": "No Safe World", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:14:17"}
+{"appid": 5603820, "name": "Last Cell Standing", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:14:27"}
+{"appid": 5603970, "name": "Space Miner: Orbital Claim", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:14:47"}
+{"appid": 5603990, "name": "Wrap Party", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:14:53"}
+{"appid": 5604060, "name": "Mazewright: Maze Tower Defense I", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:02"}
+{"appid": 5604080, "name": "FATHOMLINE", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:08"}
+{"appid": 5604110, "name": "战无止境", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:21"}
+{"appid": 5604210, "name": "黑屋", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:30"}
+{"appid": 5604250, "name": "Signs of Fear - The Hunt of Graystone", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:40"}
+{"appid": 5604270, "name": "The Dark Cafe", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:47"}
+{"appid": 5604320, "name": "Full Load Home", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:15:57"}
+{"appid": 5604340, "name": "Survive on Wheels", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:16:03"}
+{"appid": 5604410, "name": "No Soul Is Clean", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:16:09"}
+{"appid": 5604560, "name": "Imaginary Mint", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:16:25"}
+{"appid": 5604580, "name": "The Hollow King", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:16:37"}
+{"appid": 5604780, "name": "Sarah Baker and the Temple of Hope", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:08"}
+{"appid": 5604820, "name": "Immortal Path: Deck", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:14"}
+{"appid": 5604830, "name": "Ember and the Cold Forge", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:20"}
+{"appid": 5604880, "name": "Angel City", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:30"}
+{"appid": 5604950, "name": "CTRL-ALT-DOG", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:48"}
+{"appid": 5604990, "name": "Centimental", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:17:55"}
+{"appid": 5605160, "name": "Hatchcrank", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:18:23"}
+{"appid": 5605190, "name": "Rat Cleaning Crew", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:18:32"}
+{"appid": 5605240, "name": "Woolly & Coal", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:18:44"}
+{"appid": 5605260, "name": "The Atomic Mage", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:18:50"}
+{"appid": 5605270, "name": "Solvabit", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:18:56"}
+{"appid": 5605280, "name": "Handyman", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:02"}
+{"appid": 5605300, "name": "The Hole Wants More", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:15"}
+{"appid": 5605350, "name": "叉车推箱 | Forklift Sokoban", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:21"}
+{"appid": 5605370, "name": "Mohole", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:33"}
+{"appid": 5605440, "name": "Arcade Anxiety", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:39"}
+{"appid": 5605600, "name": "Behave!", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:49"}
+{"appid": 5605640, "name": "Fading Point", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:19:55"}
+{"appid": 5605730, "name": "Modan's Book of Myths: The Nameless Knight", "release_date": "July 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:01"}
+{"appid": 5605790, "name": "I, TANK", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:13"}
+{"appid": 5605870, "name": "Blok Stock and Barrel", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:20"}
+{"appid": 5605890, "name": "Spirit Keeper", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:29"}
+{"appid": 5605920, "name": "Kando: The Possession Detective", "release_date": "2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:35"}
+{"appid": 5605940, "name": "Gym Boss Simulator", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:20:41"}
+{"appid": 5606200, "name": "Idle Fish: Aquarium Legends", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:21:07"}
+{"appid": 5606280, "name": "SPLAT", "release_date": "March 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:21:21"}
+{"appid": 5606330, "name": "Simith", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:21:31"}
+{"appid": 5606420, "name": "Darkadia", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:21:51"}
+{"appid": 5606510, "name": "Strawbie", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:01"}
+{"appid": 5606590, "name": "Studio 51", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:17"}
+{"appid": 5606660, "name": "Dead North", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:23"}
+{"appid": 5606680, "name": "Remote Shift: The Janitor", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:30"}
+{"appid": 5606760, "name": "Sex Story - BDSM", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:40"}
+{"appid": 5606800, "name": "Improper Ideology, Proper Affair", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:22:58"}
+{"appid": 5606870, "name": "Kael's Dice Arena", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:23:07"}
+{"appid": 5606900, "name": "Exorter", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:23:19"}
+{"appid": 5606930, "name": "HorseShitShovel", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:23:25"}
+{"appid": 5606990, "name": "BLOCKWERK", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:23:35"}
+{"appid": 5607190, "name": "TRIFRONT", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:23:58"}
+{"appid": 5607200, "name": "Don't Shoot Me", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:24:04"}
+{"appid": 5607270, "name": "TK Arena", "release_date": "December 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:24:26"}
+{"appid": 5607310, "name": "魔法少女雪琉璃", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:24:32"}
+{"appid": 5607440, "name": "Ostrel", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:24:52"}
+{"appid": 5607460, "name": "Odila", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:24:58"}
+{"appid": 5607570, "name": "锯刃之心 Sawheart", "release_date": "Q3 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:15"}
+{"appid": 5607580, "name": "Castle Crusaders", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:21"}
+{"appid": 5607630, "name": "对齐颗粒度", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:27"}
+{"appid": 5607700, "name": "武侠奶瓦的青春冒险", "release_date": "Q4 2026", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:41"}
+{"appid": 5607740, "name": "raster.ctl", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:50"}
+{"appid": 5607770, "name": "Apocremental", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:25:56"}
+{"appid": 5607780, "name": "Old Man vs Mountain", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:02"}
+{"appid": 5607800, "name": "心动失焦", "release_date": "January 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:08"}
+{"appid": 5607880, "name": "MeowStory", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:22"}
+{"appid": 5607900, "name": "You Don't Have to Be a Hero!", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:28"}
+{"appid": 5607920, "name": "弗朗辛Francine", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:34"}
+{"appid": 5607960, "name": "The Road to Dawn", "release_date": "Q1 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:40"}
+{"appid": 5607980, "name": "Slender Baddie", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:46"}
+{"appid": 5608030, "name": "Golden Hour: Lofi NYC", "release_date": "April 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:26:56"}
+{"appid": 5608050, "name": "血酬積分", "release_date": "To be announced", "release_date_format": "", "release_checked_at": "2026-12-20T23:27:02"}
+{"appid": 5608080, "name": "Trigger of Silence: Anomaly", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:27:08"}
+{"appid": 5608100, "name": "Dodge Rolls", "release_date": "Coming soon", "release_date_format": "", "release_checked_at": "2026-12-20T23:27:14"}
+{"appid": 5608220, "name": "AstralKnight", "release_date": "Q2 2027", "release_date_format": "", "release_checked_at": "2026-12-20T23:27:37"}

@@ -641,6 +641,40 @@ verdeelde jaar-labels (de oude 2-jaars x-labels en bijbehorende verticale
 x-gridlijnen zijn daarmee vervangen) en de per-jaar-grafiek maakt de
 jaartallen iets duidelijker (19px bold, alle jaren zichtbaar).
 
+### Layout per grafiek: Default of Blackbars (9:16, voor YouTube Shorts)
+
+Elke grafiekkaart (de twee hoofdgrafieken én alle extra grafieken) heeft in de
+bedieningsrij een **Layout**-keuzelijst: **Default** (bestaand, volle 1600×900)
+of **Blackbars (9:16)**. In blackbars wordt de 1600×900-canvas zwart gevuld en
+staat de grafiek compact in een gecentreerde 9:16-kolom van 506×900 px
+(x = 547–1053) met zwarte zijbalken links en rechts — klaar om het middenstuk
+als YouTube Short te gebruiken. De default-layout blijft pixel-identiek (alle
+tekenpaden zijn ongewijzigd; blackbars heeft eigen compacte marges, kleinere
+as-/titelletters, legendarijen op 16px en aangepaste balk-/lijstlayouts).
+
+In blackbars:
+
+- tonen alle jaargrafieken op de x-as **elke 5 jaar** (+ het laatste jaar)
+  i.p.v. elk jaar;
+- tekenen de geanimeerde jaargrafieken (per-jaar, feature-adoption,
+  prijs-trend, prijsbanden, genre-aandeel, reviewmix, publishers) boven de
+  plot een **mini-jaarbalk** (voortgangslijn + pijl + lopend jaar + eindjaren
+  2003/2026, zoals de mini-tijdlijn van de prijsverdeling) zodat het
+  jaarverloop door de animatie zichtbaar blijft; de per-jaar-grafiek toont
+  daarnaast alleen het getal van de lopende kolom, de free-to-play-grafiek
+  toont het lopende jaar + de percentages van dat jaar, genre-race het jaar
+  linksboven en de prijsverdeling houdt zijn eigen mini-tijdlijn;
+- worden horizontale-balkgrafieken (toplijsten, maandtotalen, mijlpalen,
+  long-tail) een compacte opzet: label + waarde boven de balk, balk over de
+  volle kolombreedte;
+- krijgt de heatmap compacte maand-/jaarlabels en een kleiner raster, en de
+  treemap een eigen compacte box (per layout berekend).
+
+De blackbars-keuze is per grafiek en onafhankelijk; de MP4-export krijgt in
+blackbars de bestandsnaam met suffix `_blackbars` (bv.
+`steam_games_released_timeline_blackbars.mp4`). Default blijft ongewijzigd
+(`steam_...mp4`). De layout is niet persistent (na herladen weer Default).
+
 De pagina gebruikt de volle vensterbreedte: `header` en `main` hebben geen
 1500px-max-width meer, dus de kaarten en canvassen schalen mee in plaats van
 met lege zijbalken gecentreerd te staan. Daardoor zijn de grafieken op brede
