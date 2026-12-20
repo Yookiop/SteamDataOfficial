@@ -484,24 +484,36 @@ function prepGenreShare() {
 }
 
 function prepGenreRace() {
-  const totals = new Map(), perYear = new Map();
+  const totals = new Map();
   for (const g of X.games) {
-    let year = perYear.get(g.year);
-    if (!year) { year = new Map(); perYear.set(g.year, year); }
     for (const genre of X.genres.get(g.appid) || []) {
       totals.set(genre, (totals.get(genre) || 0) + 1);
-      year.set(genre, (year.get(genre) || 0) + 1);
     }
   }
   const genres = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name]) => name);
-  const cumulative = new Map();
-  const running = new Map(genres.map((g) => [g, 0]));
-  for (const y of X.years) {
-    const year = perYear.get(y);
-    if (year) for (const g of genres) running.set(g, running.get(g) + (year.get(g) || 0));
-    cumulative.set(y, new Map(running));
+  const times = new Map(genres.map((genre) => [genre, []]));
+  for (const g of X.games) {
+    const t = Date.UTC(g.year, g.month - 1, g.day);
+    for (const genre of X.genres.get(g.appid) || []) {
+      const arr = times.get(genre);
+      if (arr) arr.push(t);
+    }
   }
-  D.genreRace = { genres, cumulative };
+  for (const arr of times.values()) arr.sort((a, b) => a - b);
+  D.genreRace = { genres, times };
+}
+
+/* Vloeiende cumulatieve telling op tijdstip t voor een oplopende lijst
+ * releasedata: tussen twee opeenvolgende releases loopt de teller gelijkmatig
+ * mee (zelfde idee als smoothCount in app.js), zodat de balken doorlopend
+ * groeien i.p.v. per jaar te springen. */
+function xCumAt(arr, t) {
+  const i = xCountLE(arr, t);
+  if (i === 0) return 0;
+  if (i >= arr.length) return arr.length;
+  const t0 = arr[i - 1], t1 = arr[i];
+  const f = t1 > t0 ? (t - t0) / (t1 - t0) : 1;
+  return i + f;
 }
 
 /* Feature adoption per year (Steam categories). */
@@ -1250,10 +1262,10 @@ CHARTS.push({
   title: "Free-to-play share of releases per year",
   fileBase: "steam_f2p_share_per_year",
   colors: [
-    { key: "paid", label: "Paid", def: "#66c0f4" },
-    { key: "free", label: "Free", def: "#e67e22" },
+    { key: "paid", label: "Paid", def: "#5b3a8f" },
+    { key: "free", label: "Free", def: "#1f7f4d" },
   ],
-  hint: "Each column is 100% of that year's releases. The big number shows the free-to-play share of the year the cursor is in.",
+  hint: "Each column is 100% of that year's releases, split into paid and free-to-play; the paid and free shares are shown as percentages on the bars. The year in the top-left shows the year the cursor is in.",
   prepare: prepFreeShare,
   foot() {
     if (!D.freeShare) return "";
@@ -1265,7 +1277,7 @@ CHARTS.push({
     if (!X.ready || !D.freeShare) return;
     const d = D.freeShare;
     const n = X.years.length;
-    const M = { l: xPlotLeft(120), r: 50, t: 262, b: 100 };
+    const M = { l: xPlotLeft(120), r: 50, t: 226, b: 100 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const slot = pw / n;
     const barW = slot * 0.62;
@@ -1282,11 +1294,18 @@ CHARTS.push({
     xFrame(ctx, x0, y0, pw, ph);
     xYearLabelsSlot(ctx, x0, y0 + ph + 40, pw, n);
 
-    const pctLabels = d.values.map((v) => Math.round(v.free) + "%");
-    let pctPx = 24;
-    ctx.font = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
-    const maxPctW = Math.max(...pctLabels.map((t) => ctx.measureText(t).width));
-    if (maxPctW > slot - 6) pctPx = Math.max(13, Math.floor(pctPx * (slot - 6) / maxPctW));
+    const freePct = d.values.map((v) => Math.round(v.free));
+    const freeLabels = freePct.map((v) => v + "%");
+    const paidLabels = freePct.map((v) => (100 - v) + "%");
+    let pctPx = 22;
+    const fitPct = () => {
+      ctx.font = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
+      const w = Math.max(...freeLabels.map((t) => ctx.measureText(t).width));
+      return w <= slot - 2;
+    };
+    while (pctPx > 12 && !fitPct()) pctPx--;
+    const pctFont = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
+    const pctPad = 6;
 
     for (let i = 0; i < n; i++) {
       if (i > curIdx) break;
@@ -1295,28 +1314,34 @@ CHARTS.push({
       const cx = x0 + slot * (i + 0.5);
       const freeH = (v.free / 100) * ph * grow;
       const paidH = ((100 - v.free) / 100) * ph * grow;
+      const base = y0 + ph;
       ctx.fillStyle = chartColors.freeShare.paid;
-      ctx.fillRect(cx - barW / 2, y0 + ph - paidH, barW, paidH);
+      ctx.fillRect(cx - barW / 2, base - paidH, barW, paidH);
       ctx.fillStyle = chartColors.freeShare.free;
-      ctx.fillRect(cx - barW / 2, y0 + ph - paidH - freeH, barW, freeH);
-      if (v.free > 0 && grow > 0.5) {
-        ctx.font = `700 ${pctPx}px 'Segoe UI', Arial, sans-serif`;
+      ctx.fillRect(cx - barW / 2, base - paidH - freeH, barW, freeH);
+      if (grow > 0.55) {
+        ctx.font = pctFont;
         ctx.textAlign = "center";
-        ctx.textBaseline = "alphabetic";
         ctx.fillStyle = C.text;
-        ctx.fillText(pctLabels[i], cx, y0 + ph - ph * grow - 10);
+        if (paidH >= pctPx + pctPad * 2) {
+          ctx.textBaseline = "middle";
+          ctx.fillText(paidLabels[i], cx, base - paidH / 2 + 1);
+        }
+        if (freeH >= pctPx + pctPad * 2) {
+          ctx.textBaseline = "middle";
+          ctx.fillText(freeLabels[i], cx, base - paidH - freeH / 2 + 1);
+        } else if (v.free > 0) {
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText(freeLabels[i], cx, base - paidH - freeH - 8);
+        }
       }
     }
 
-    const cvNow = d.values[curIdx] || { free: 0 };
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = chartColors.freeShare.free;
+    ctx.fillStyle = C.text;
     ctx.font = "800 88px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(Math.round(cvNow.free) + "%", x0, 168);
-    ctx.fillStyle = X_SOFT;
-    ctx.font = "600 35px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText("Free-to-play share of " + cur.year + " releases", x0, 212);
+    ctx.fillText(String(cur.year), x0, 168);
   },
 });
 
@@ -1338,7 +1363,7 @@ CHARTS.push({
     if (!X.ready || !D.priceDist) return;
     const d = D.priceDist;
     const n = d.counts.length;
-    const M = { l: xPlotLeft(130), r: 60, t: 252, b: 100 };
+    const M = { l: xPlotLeft(130), r: 60, t: 170, b: 100 };
     const x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
     const slot = pw / n;
     const barW = Math.min(slot * 0.55, 190);
@@ -1347,11 +1372,51 @@ CHARTS.push({
     const totalCur = cur.reduce((sum, v) => sum + v, 0);
     const maxNow = Math.max(0, ...cur);
 
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
+    /* Mini-tijdlijn 2003..lastYear i.p.v. de grote maand-jaar-kop: een dunne
+     * voortgangsbalk met jaar-tics, een pijltje en alleen het lopende JAAR
+     * erboven (geen maand). Zo valt de kop niet constant op tijdens de
+     * animatie terwijl je wel ziet waar de cursor zit. */
+    const trackY = 116, trackH = 6;
+    const trackL = x0, trackR = x0 + pw;
+    const curYear = new Date(tCur).getUTCFullYear();
+    const xCur = trackL + (trackR - trackL) * p;
+    const nYears = X.lastYear - X.firstYear;
+    ctx.save();
+    ctx.fillStyle = "rgba(199,213,224,0.16)";
+    xRoundRect(ctx, trackL, trackY - trackH / 2, trackR - trackL, trackH, trackH / 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(199,213,224,0.22)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= nYears; i++) {
+      const tx = trackL + (i / nYears) * (trackR - trackL);
+      ctx.beginPath();
+      ctx.moveTo(tx, trackY + trackH / 2 + 2);
+      ctx.lineTo(tx, trackY + trackH / 2 + 7);
+      ctx.stroke();
+    }
     ctx.fillStyle = chartColors.priceDist.bar;
-    ctx.font = "800 88px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(fmtMonthYear(tCur), x0, 168);
+    if (xCur > trackL + 0.5) {
+      xRoundRect(ctx, trackL, trackY - trackH / 2, xCur - trackL, trackH, trackH / 2);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(xCur, trackY - 1);
+    ctx.lineTo(xCur - 10, trackY - 18);
+    ctx.lineTo(xCur + 10, trackY - 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = C.text;
+    ctx.font = "700 24px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(String(curYear), Math.min(Math.max(xCur, trackL + 26), trackR - 26), trackY - 24);
+    ctx.fillStyle = X_SOFT;
+    ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(String(X.firstYear), trackL, trackY + 30);
+    ctx.textAlign = "right";
+    ctx.fillText(String(X.lastYear), trackR, trackY + 30);
+    ctx.restore();
 
     /* Dynamische y-as: zoomt vloeiend mee met de hoogste cumulatieve balk
      * (zelfde aanpak als de per-jaar-grafiek), zodat de balken in de vroege
@@ -1652,19 +1717,28 @@ CHARTS.push(
     draw(p, cv) {
       const ctx = cv.getContext("2d"); xBgTitle(ctx, this.title);
       if (!X.ready || !D.genreRace) return;
-      const cur = xYearCursor(p), ya = cur.year, yb = Math.min(ya + 1, X.lastYear), ease = xEase(cur.frac), topN = 10;
+      const topN = 10;
+      const cur = xYearCursor(p), year = cur.year, frac = cur.frac;
+      const yearStart = Date.UTC(year, 0, 1), nextStart = Date.UTC(year + 1, 0, 1);
+      const tCur = Math.min(nextStart - 1, yearStart + frac * (nextStart - yearStart));
+      const values = new Map(), startVals = new Map(), endVals = new Map();
+      for (const genre of D.genreRace.genres) {
+        const arr = D.genreRace.times.get(genre);
+        values.set(genre, xCumAt(arr, tCur));
+        startVals.set(genre, xCountLE(arr, yearStart - 1));
+        endVals.set(genre, xCountLE(arr, nextStart - 1));
+      }
+      const ranks = (map) => new Map(D.genreRace.genres.slice().sort((a, b) => (map.get(b) || 0) - (map.get(a) || 0)).map((g, i) => [g, i]));
+      const ra = ranks(startVals), rb = ranks(endVals);
       const rows = D.genreRace.genres.map((genre) => ({
         genre,
-        a: D.genreRace.cumulative.get(ya)?.get(genre) || 0,
-        b: D.genreRace.cumulative.get(yb)?.get(genre) || 0,
+        value: values.get(genre),
+        pos: Math.min(topN, ra.get(genre)) * (1 - frac) + Math.min(topN, rb.get(genre)) * frac,
       }));
-      const ranks = (key) => new Map(rows.slice().sort((a, b) => b[key] - a[key]).map((row, i) => [row.genre, i]));
-      const ra = ranks("a"), rb = ranks("b");
-      const shown = rows.map((row) => ({ ...row, pos: Math.min(topN, ra.get(row.genre)) * (1 - ease) + Math.min(topN, rb.get(row.genre)) * ease, value: row.a * (1 - ease) + row.b * ease }))
-        .filter((row) => row.pos < topN - 0.02).sort((a, b) => a.pos - b.pos);
+      const shown = rows.filter((row) => row.pos < topN - 0.02).sort((a, b) => a.pos - b.pos);
       const M = { l: 390, r: 170, t: 250, b: 80 }, x0 = M.l, y0 = M.t, pw = CW - M.l - M.r, ph = CH - M.t - M.b;
-      const max = Math.max(1, ...rows.map((row) => Math.max(row.a, row.b))), rowH = ph / topN;
-      ctx.textAlign = "left"; ctx.fillStyle = C.text; ctx.font = "800 76px 'Segoe UI', Arial, sans-serif"; ctx.fillText(String(ya), x0, 185);
+      const max = Math.max(1, ...rows.map((row) => row.value)), rowH = ph / topN;
+      ctx.textAlign = "left"; ctx.fillStyle = C.text; ctx.font = "800 76px 'Segoe UI', Arial, sans-serif"; ctx.fillText(String(year), x0, 185);
       ctx.fillStyle = X_SOFT; ctx.font = "600 30px 'Segoe UI', Arial, sans-serif"; ctx.fillText(`games released per genre since ${X.firstYear}`, x0, 222);
       ctx.save(); ctx.beginPath(); ctx.rect(0, y0, CW, ph); ctx.clip();
       for (const row of shown) {

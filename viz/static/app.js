@@ -55,7 +55,7 @@ const chartColors = {
   timeline: { line: "#66c0f4", accent: "#e74c3c" },
   yearly:   { color: "#66c0f4" },
   featureAdoption: {},
-  freeShare: { paid: "#66c0f4", free: "#e67e22" },
+  freeShare: { paid: "#5b3a8f", free: "#1f7f4d" },
   genreTreemap: { base: "#66c0f4" },
   priceDist: { bar: "#66c0f4" },
   priceTrend: { median: "#66c0f4", mean: "#f1c40f" },

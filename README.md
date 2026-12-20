@@ -602,10 +602,19 @@ beschikbaarheid) en **Season & calendar** (releaseheatmap, maandtotalen en
 catalogusmijlpalen). Deze grafieken gebruiken waar nodig `game_genres.csv`,
 `game_categories.csv`, `game_publishers.csv` en `games_extra_info.csv` naast
 `games.csv`. De **genre bar-race** telt cumulatief: elke balk toont de som van
-alle releases in dat genre vanaf 2003 t/m het jaar dat de cursor aanwijst.
+alle releases in dat genre vanaf 2003 t/m het jaar dat de cursor aanwijst,
+en groeit doorlopend mee (de teller loopt vloeiend tussen opeenvolgende
+releasedata, zoals de tijdlijn, zonder per jaar te pauzeren). De
+**free-to-play-grafiek** toont linksboven het lopende jaar (zonder grote
+% -teller) en per balk zowel het betaalde als het gratis percentage als witte
+tekst op de segmenten (donkerpaars = Paid, donkergroen = Free-to-play); kleine
+gratis-segmenten krijgen hun percentage net boven de balk.
 Ook de **prijsverdeling** telt cumulatief over releasedatum (2003 t/m de
-cursor), toont groot in blauw alleen de maand en het jaar (bijv. "July-2014")
-en heeft een dynamische y-as die meeschaalt met de hoogste cumulatieve balk.
+cursor). Boven de plot loopt een compacte mini-tijdlijn van 2003 t/m 2026 met
+jaartics, een voortgangsbalk en een pijltje dat de cursorpositie aanwijst;
+daarboven staat alleen het lopende jaar (geen maand, zodat de kop niet
+constant opvalt). De y-as schaalt dynamisch mee met de hoogste cumulatieve
+balk.
 
 De grafieken zijn ingericht voor 1080p-videoframes: legenda's staan in
 grotere, heldere bold Segoe UI (en wrappen in gebalanceerde rijen als ze niet
